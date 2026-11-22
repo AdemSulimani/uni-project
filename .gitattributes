@@ -1,0 +1,24 @@
+# Normalise line endings so the repo stays clean across machines and moves.
+* text=auto eol=lf
+
+*.html  text eol=lf
+*.css   text eol=lf
+*.js    text eol=lf
+*.php   text eol=lf
+*.sql   text eol=lf
+*.md    text eol=lf
+
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# Binary assets — never line-ending converted or diffed as text.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.pdf   binary

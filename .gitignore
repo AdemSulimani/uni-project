@@ -1,0 +1,43 @@
+# --- OS / sync junk -------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*~
+
+# --- Editors / IDEs -------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.sublime-workspace
+
+# --- Secrets & local config (PHP/MySQL phase) -----------------------------
+# Keep credentials out of git. Commit *.example files instead.
+.env
+.env.*
+!.env.example
+config.php
+includes/config.php
+includes/db.php
+!**/config.example.php
+
+# --- Dependencies / build ------------------------------------------------
+node_modules/
+vendor/
+dist/
+build/
+
+# --- Logs & temp ----------------------------------------------------------
+*.log
+logs/
+tmp/
+*.tmp
+*.bak
+
+# --- Database dumps (keep schema, ignore full data dumps) -----------------
+database/backups/
+*.sql.gz
+*.sqlite
+*.sqlite3
