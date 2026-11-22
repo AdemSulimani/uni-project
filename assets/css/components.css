@@ -308,3 +308,65 @@
   background-color: var(--surface-sunken);
   border-top: 1px solid var(--border);
 }
+
+/* ==========================================================================
+   FORMS — labels and text inputs
+   ========================================================================== */
+
+.label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-strong);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-sm);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.input:hover {
+  border-color: var(--granite-400);
+}
+
+.password-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.password-box .input {
+  width: auto;
+  flex-grow: 1;
+}
+
+.card {
+  margin-top: var(--space-lg);
+  padding: var(--space-xl);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.auth {
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.field {
+  margin-bottom: var(--space-md);
+}
+
+.form-note {
+  margin-top: var(--space-lg);
+  color: var(--text-muted);
+}
