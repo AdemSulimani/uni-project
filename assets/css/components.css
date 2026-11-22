@@ -365,3 +365,8 @@
 .field {
   margin-bottom: var(--space-md);
 }
+
+.form-note {
+  margin-top: var(--space-lg);
+  color: var(--text-muted);
+}
