@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Ridgeline</title>
+  <meta name="description" content="Create a Ridgeline account.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="page-sunken">
+  <a class="skip-link visually-hidden" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+      <a class="site-nav__brand" href="../index.html">Ridgeline</a>
+      <ul class="site-nav__list">
+        <li><a href="../index.html">Trails</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Log in</a></li>
+        <li><a href="register.html" aria-current="page">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container section">
+    <div class="auth">
+      <p class="eyebrow">Account</p>
+      <h1>Register</h1>
+      <p class="lead">Create an account to save routes and keep a hike log.</p>
+
+      <form class="card form" action="#" method="post">
+        <div class="field">
+          <label class="label" for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <div class="password-box">
+            <input class="input" type="password" id="password" name="password" autocomplete="new-password" required>
+            <button class="btn btn--secondary" type="button" id="toggle-password">Show</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="first-name">First name</label>
+          <input class="input" type="text" id="first-name" name="first-name" autocomplete="given-name" required>
+        </div>
+
+        <div class="field">
+          <label class="label" for="last-name">Last name</label>
+          <input class="input" type="text" id="last-name" name="last-name" autocomplete="family-name" required>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">Register</button>
+      </form>
+
+      <p class="form-note">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="text-muted">&copy; 2026 Ridgeline</p>
+    </div>
+  </footer>
+</body>
+</html>
