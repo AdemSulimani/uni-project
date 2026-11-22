@@ -1,0 +1,146 @@
+/* ==========================================================================
+   DESIGN TOKENS — Mountain Hiking & Exploration Platform
+   --------------------------------------------------------------------------
+   Two layers, on purpose:
+     1. PALETTE  — raw colour ramps. Never used directly in components.
+     2. SEMANTIC — role-based aliases (--surface, --text, --action).
+                   Components only ever reference these.
+   Swapping a theme (e.g. dark mode) then means re-pointing layer 2 only.
+   ========================================================================== */
+
+:root {
+  /* ======================================================================
+     1. PALETTE
+     ====================================================================== */
+
+  /* --- Pine — primary brand. Conifer forest, trail signage, "go". ------- */
+  --pine-50:  #EEF6F1;
+  --pine-100: #D7E9DF;
+  --pine-200: #AFD3BF;
+  --pine-300: #7FB79B;
+  --pine-400: #4F9674;
+  --pine-500: #2E7A57;
+  --pine-600: #1B5E43;   /* primary action — 7.7:1 on white text */
+  --pine-700: #154A35;
+  --pine-800: #0F3526;
+  --pine-900: #0A2419;
+
+  /* --- Granite — neutrals. Rock, scree, alpine haze. Blue-tinted so it
+         reads colder and more mountainous than a flat grey. --------------- */
+  --granite-50:  #F7F9FA;
+  --granite-100: #EDF1F3;
+  --granite-200: #DCE3E7;
+  --granite-300: #C0CAD1;
+  --granite-400: #94A2AC;
+  --granite-500: #6B7A86;
+  --granite-600: #4E5C67;   /* lightest that still passes AA on white */
+  --granite-700: #3A454E;
+  --granite-800: #262E35;
+  --granite-900: #161C21;
+
+  /* --- Ember — accent / CTA. Summit sunrise, trail blaze markers. ------- */
+  --ember-50:  #FDF3EA;
+  --ember-100: #FAE2CC;
+  --ember-200: #F4C294;
+  --ember-300: #EDA25F;
+  --ember-400: #E5853A;
+  --ember-500: #D4701F;
+  --ember-600: #B05A17;   /* accent action — 4.9:1 on white text */
+  --ember-700: #8A4612;
+
+  /* --- Sky — information, links, altitude/water data. ------------------- */
+  --sky-50:  #EDF6FA;
+  --sky-100: #D3E8F2;
+  --sky-500: #2E7FA8;
+  --sky-600: #236487;   /* 6.5:1 on white text */
+  --sky-700: #1A4D68;
+
+  /* --- Clay — supporting earth tone for illustration / map fills. ------- */
+  --clay-100: #F2EBE4;
+  --clay-300: #D4BFA9;
+  --clay-500: #9C7B59;
+
+  /* --- Signal — feedback states. --------------------------------------- */
+  --signal-danger:  #B4232B;   /* 6.5:1 on white text */
+  --signal-warning: #9A6700;
+  --signal-success: #1B7F4B;
+
+  /* ======================================================================
+     2. SEMANTIC ALIASES — what components actually use
+     ====================================================================== */
+
+  /* --- Surfaces --------------------------------------------------------- */
+  --surface:          #FFFFFF;
+  --surface-sunken:   var(--granite-50);
+  --surface-raised:   #FFFFFF;
+  --surface-inverse:  var(--pine-900);
+  --surface-brand:    var(--pine-600);
+  --surface-accent:   var(--ember-50);
+
+  /* --- Text ------------------------------------------------------------- */
+  --text:           var(--granite-800);   /* body — 12.5:1 on white */
+  --text-strong:    var(--granite-900);   /* headings */
+  --text-muted:     var(--granite-600);   /* captions, meta — 6.9:1 */
+  --text-on-brand:  #FFFFFF;
+  --text-on-accent: #FFFFFF;
+  --text-inverse:   var(--granite-100);
+  --text-link:      var(--sky-600);
+
+  /* --- Borders ---------------------------------------------------------- */
+  --border:        var(--granite-200);
+  --border-strong: var(--granite-300);
+  --border-brand:  var(--pine-600);
+
+  /* --- Focus ring — must stay visible on every background -------------- */
+  --focus-ring:        var(--ember-500);
+  --focus-ring-width:  3px;
+  --focus-ring-offset: 2px;
+
+  /* ======================================================================
+     3. TRAIL DIFFICULTY — domain tokens
+     Mirrors the green-circle / blue-square / black-diamond convention that
+     hikers already recognise, so the colour carries meaning on its own.
+     Always pair with a text label too — colour alone fails accessibility.
+     ====================================================================== */
+  --difficulty-easy:     var(--pine-500);
+  --difficulty-moderate: var(--sky-600);
+  --difficulty-hard:     var(--ember-600);
+  --difficulty-expert:   var(--granite-900);
+
+  --difficulty-easy-bg:     var(--pine-50);
+  --difficulty-moderate-bg: var(--sky-50);
+  --difficulty-hard-bg:     var(--ember-50);
+  --difficulty-expert-bg:   var(--granite-100);
+
+  /* ======================================================================
+     4. SPACING — 4px base scale
+     ====================================================================== */
+  --space-2xs: 0.25rem;   /*  4px */
+  --space-xs:  0.5rem;    /*  8px */
+  --space-sm:  0.75rem;   /* 12px */
+  --space-md:  1rem;      /* 16px */
+  --space-lg:  1.5rem;    /* 24px */
+  --space-xl:  2rem;      /* 32px */
+  --space-2xl: 3rem;      /* 48px */
+  --space-3xl: 4.5rem;    /* 72px */
+
+  /* ======================================================================
+     5. RADIUS, SHADOW, LAYOUT
+     ====================================================================== */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   14px;
+  --radius-full: 999px;
+
+  /* Shadows tinted with granite rather than pure black — keeps elevation
+     looking like haze over rock instead of a grey smudge. */
+  --shadow-sm: 0 1px 2px rgba(22, 28, 33, 0.07);
+  --shadow-md: 0 4px 12px rgba(22, 28, 33, 0.10);
+  --shadow-lg: 0 12px 28px rgba(22, 28, 33, 0.14);
+
+  --layout-max:    1140px;
+  --layout-narrow: 720px;
+  --layout-gutter: var(--space-md);
+
+  --transition: 160ms ease;
+}

@@ -1,0 +1,8 @@
+/* ==========================================================================
+   Mountain Hiking & Exploration Platform — stylesheet entry point
+   --------------------------------------------------------------------------
+   Pages link ONLY this file. Import order matters: tokens must come first so
+   every later file can reference the custom properties.
+   ========================================================================== */
+
+@import url("tokens.css");
