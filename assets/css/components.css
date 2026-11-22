@@ -361,3 +361,7 @@
   margin-left: auto;
   margin-right: auto;
 }
+
+.field {
+  margin-bottom: var(--space-md);
+}
