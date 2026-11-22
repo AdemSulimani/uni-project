@@ -19,11 +19,12 @@
   <a class="skip-link visually-hidden" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <nav class="container" aria-label="Main">
-      <a href="index.html">Ridgeline</a>
-      <ul>
-        <li><a href="index.html">Trails</a></li>
+    <nav class="site-nav container" aria-label="Main">
+      <a class="site-nav__brand" href="index.html">Ridgeline</a>
+      <ul class="site-nav__list">
+        <li><a href="index.html" aria-current="page">Trails</a></li>
         <li><a href="pages/about.html">About</a></li>
+        <li><a href="pages/styleguide.html">Style guide</a></li>
       </ul>
     </nav>
   </header>
@@ -36,7 +37,13 @@
       and keep a log of every summit you reach.
     </p>
 
-    <div class="prose">
+    <!-- One accent CTA, paired with a secondary. See docs/design-system.md. -->
+    <div class="btn-group" style="margin-top: var(--space-lg)">
+      <a class="btn btn--accent btn--lg" href="pages/styleguide.html">Plan your route</a>
+      <a class="btn btn--secondary btn--lg" href="pages/about.html">How it works</a>
+    </div>
+
+    <div class="prose" style="margin-top: var(--space-2xl)">
       <h2>Typography scale</h2>
       <p>
         Body copy is set in Poppins at 16&nbsp;px with a 1.6 line-height. The tall

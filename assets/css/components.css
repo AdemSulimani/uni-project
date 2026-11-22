@@ -250,3 +250,61 @@
   color: var(--difficulty-expert);
   background-color: var(--difficulty-expert-bg);
 }
+
+/* ==========================================================================
+   SITE CHROME — header, primary nav, footer
+   ========================================================================== */
+
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+}
+
+.site-nav__brand {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--pine-700);
+  text-decoration: none;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.site-nav__list a {
+  font-weight: var(--weight-medium);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav__list a:hover,
+.site-nav__list a[aria-current="page"] {
+  color: var(--pine-600);
+}
+
+.site-nav__list a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--ember-500);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.site-footer {
+  margin-top: auto;
+  padding-block: var(--space-lg);
+  background-color: var(--surface-sunken);
+  border-top: 1px solid var(--border);
+}
