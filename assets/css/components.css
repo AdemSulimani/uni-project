@@ -308,3 +308,29 @@
   background-color: var(--surface-sunken);
   border-top: 1px solid var(--border);
 }
+
+/* ==========================================================================
+   FORMS — labels and text inputs
+   ========================================================================== */
+
+.label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-strong);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-sm);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.input:hover {
+  border-color: var(--granite-400);
+}
