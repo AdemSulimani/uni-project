@@ -334,3 +334,15 @@
 .input:hover {
   border-color: var(--granite-400);
 }
+
+.password-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.password-box .input {
+  width: auto;
+  flex-grow: 1;
+}
