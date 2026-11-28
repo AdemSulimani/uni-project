@@ -1,0 +1,190 @@
+/* ==========================================================================
+   HOME — hero, destination cards, feature list
+   Only the home page loads these sections. Depends on tokens.css + base.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   HERO
+   --------------------------------------------------------------------------
+   A photograph with text on top. The dark gradient is not decoration: white
+   type on bare photography fails contrast the moment the sky is bright, so
+   the overlay guarantees a readable background no matter the image.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 34rem;
+  padding-block: var(--space-3xl);
+  background-color: var(--pine-900);   /* shows while the photo loads */
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(10, 36, 25, 0.86) 0%,
+      rgba(10, 36, 25, 0.62) 45%,
+      rgba(10, 36, 25, 0.35) 100%
+    ),
+    url("../images/hero-mountains.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+}
+
+.hero__content {
+  max-width: 41rem;
+}
+
+.hero .eyebrow {
+  color: var(--pine-200);
+}
+
+.hero__title {
+  color: #FFFFFF;
+}
+
+.hero__text {
+  margin-top: var(--space-md);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--granite-100);
+}
+
+.hero__actions {
+  margin-top: var(--space-xl);
+}
+
+@media (max-width: 48em) {
+  .hero {
+    min-height: 26rem;
+    padding-block: var(--space-2xl);
+    /* Narrow screens put the text over the middle of the photo, so the
+       overlay goes flat instead of fading out to the right. */
+    background-image:
+      linear-gradient(rgba(10, 36, 25, 0.78), rgba(10, 36, 25, 0.78)),
+      url("../images/hero-mountains.jpg");
+  }
+}
+
+/* ==========================================================================
+   SECTION HEADER — eyebrow + title + short intro, shared by home sections
+   ========================================================================== */
+
+.section-header {
+  max-width: 46rem;
+  margin-bottom: var(--space-xl);
+}
+
+.section-header p:last-child {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   DESTINATION CARDS
+   --------------------------------------------------------------------------
+   auto-fit + minmax gives three columns on desktop, two on tablet and one on
+   a phone without writing a single media query for the grid itself.
+   ========================================================================== */
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--space-lg);
+}
+
+.destination {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;   /* clips the photo to the card's rounded corners */
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.destination:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.destination__image {
+  width: 100%;
+  height: 13rem;
+  object-fit: cover;   /* fills the frame without squashing the photo */
+  background-color: var(--granite-100);
+}
+
+.destination__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;   /* keeps every card's footer row on the same line */
+  padding: var(--space-lg);
+}
+
+.destination__name {
+  font-size: var(--text-xl);
+}
+
+.destination__location {
+  margin-top: var(--space-2xs);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.destination__text {
+  margin-top: var(--space-sm);
+  color: var(--text);
+}
+
+.destination__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-lg);
+}
+
+/* ==========================================================================
+   WHY CHOOSE US — three short features
+   Set on the sunken beige-grey surface so it separates from the white
+   destination section above it without needing a border.
+   ========================================================================== */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-xl);
+}
+
+.feature__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--space-md);
+  background-color: var(--pine-50);
+  border-radius: var(--radius-full);
+  color: var(--pine-600);
+}
+
+.feature__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feature__title {
+  font-size: var(--text-xl);
+}
+
+.feature__text {
+  margin-top: var(--space-xs);
+  color: var(--text-muted);
+}

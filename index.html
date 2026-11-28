@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ridgeline — Mountain Hiking &amp; Exploration</title>
-  <meta name="description" content="Discover, plan and record mountain hikes.">
+  <meta name="description" content="Discover mountain trails, plan your route and explore new places on foot.">
 
   <!-- Poppins. preconnect to both hosts: the CSS comes from googleapis,
        the font files themselves from gstatic. -->
@@ -19,66 +19,224 @@
   <a class="skip-link visually-hidden" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <nav class="site-nav container" aria-label="Main">
+    <nav class="site-nav site-nav--collapsible container" aria-label="Main">
       <a class="site-nav__brand" href="index.html">Ridgeline</a>
-      <ul class="site-nav__list">
-        <li><a href="index.html" aria-current="page">Trails</a></li>
-        <li><a href="pages/about.html">About</a></li>
-        <li><a href="pages/styleguide.html">Style guide</a></li>
-        <li><a href="pages/login.html">Log in</a></li>
-        <li><a href="pages/register.html">Register</a></li>
+
+      <button class="nav-toggle" type="button" id="nav-toggle"
+              aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <ul class="site-nav__list" id="nav-menu">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="pages/explore.html">Explore Mountains</a></li>
+        <li><a href="#destinations">Hiking Destinations</a></li>
+        <li><a class="site-nav__cta" href="pages/login.html">Login / Register</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main" class="container section">
-    <p class="eyebrow">Alpine region &middot; 14.2 km</p>
-    <h1 class="display">Find your next ridgeline</h1>
-    <p class="lead">
-      Search hundreds of mapped routes, check conditions before you set out,
-      and keep a log of every summit you reach.
-    </p>
+  <main id="main">
 
-    <!-- One accent CTA, paired with a secondary. See docs/design-system.md. -->
-    <div class="btn-group" style="margin-top: var(--space-lg)">
-      <a class="btn btn--accent btn--lg" href="pages/styleguide.html">Plan your route</a>
-      <a class="btn btn--secondary btn--lg" href="pages/about.html">How it works</a>
-    </div>
+    <!-- ================================================================
+         HERO
+         ================================================================ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__content">
+          <p class="eyebrow">Mountain hiking &amp; exploration</p>
+          <h1 class="display hero__title">Discover the Mountains. Explore the Unknown.</h1>
+          <p class="hero__text">
+            Every ridge hides a view nobody has described to you yet. Ridgeline
+            maps the routes, the ascent and the conditions, so you can leave the
+            planning behind and spend the day walking into country you have
+            never seen before.
+          </p>
 
-    <div class="prose" style="margin-top: var(--space-2xl)">
-      <h2>Typography scale</h2>
-      <p>
-        Body copy is set in Poppins at 16&nbsp;px with a 1.6 line-height. The tall
-        x-height of the typeface means tighter leading reads as cramped, so body
-        text stays generous while headings pull in with negative tracking.
-      </p>
+          <div class="btn-group hero__actions">
+            <a class="btn btn--accent btn--lg" href="pages/explore.html">Explore Now</a>
+            <a class="btn btn--inverse btn--lg" href="#destinations">See destinations</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <h3>Heading level three</h3>
-      <p>
-        Long-form trail descriptions use the <code>.prose</code> class, which caps
-        the measure at 68 characters so lines stay comfortable to scan.
-      </p>
+    <!-- ================================================================
+         POPULAR HIKING DESTINATIONS
+         ================================================================ -->
+    <section class="section container" id="destinations">
+      <div class="section-header">
+        <p class="eyebrow">Where people are walking</p>
+        <h2>Popular Hiking Destinations</h2>
+        <p>
+          Three routes our hikers keep coming back to, from a gentle lake
+          circuit to a high alpine traverse above the cloud line.
+        </p>
+      </div>
 
-      <h4>Heading level four</h4>
-      <p>
-        The <code>.lead</code> class above sets an introductory paragraph at
-        18&nbsp;px in muted granite.
-      </p>
+      <div class="destination-grid">
 
-      <h6>Overline heading</h6>
-      <p>
-        Level six is repurposed as an uppercase label with wide tracking, useful
-        for section markers like difficulty or region.
-      </p>
-    </div>
+        <article class="destination">
+          <img class="destination__image"
+               src="assets/images/destination-weisshorn.jpg"
+               alt="Snow-covered Weisshorn rising above a sea of cloud at sunrise"
+               width="800" height="600" loading="lazy">
+          <div class="destination__body">
+            <h3 class="destination__name">Weisshorn Ridge</h3>
+            <p class="destination__location">Valais, Switzerland</p>
+            <p class="destination__text">
+              A long dawn traverse that climbs above the valley cloud within the
+              first hour. The ridge stays exposed, and the reward is sunrise
+              light on the peaks before anyone else is awake.
+            </p>
+            <div class="destination__meta">
+              <span class="badge badge--hard">
+                <span class="badge__marker" aria-hidden="true"></span>Hard
+              </span>
+              <span class="text-muted">18.4 km &middot; 1,420 m ascent</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="destination">
+          <img class="destination__image"
+               src="assets/images/destination-braies.jpg"
+               alt="Turquoise lake surrounded by pine forest and pale limestone cliffs"
+               width="800" height="600" loading="lazy">
+          <div class="destination__body">
+            <h3 class="destination__name">Lago di Braies Loop</h3>
+            <p class="destination__location">Dolomites, Italy</p>
+            <p class="destination__text">
+              An easy shoreline circuit under limestone walls, with clear water
+              the whole way round. A good first mountain day, and the starting
+              point for several harder routes into the valley behind it.
+            </p>
+            <div class="destination__meta">
+              <span class="badge badge--easy">
+                <span class="badge__marker" aria-hidden="true"></span>Easy
+              </span>
+              <span class="text-muted">3.6 km &middot; 95 m ascent</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="destination">
+          <img class="destination__image"
+               src="assets/images/destination-ama-dablam.jpg"
+               alt="The snow and rock summit of Ama Dablam seen across a Himalayan valley"
+               width="800" height="600" loading="lazy">
+          <div class="destination__body">
+            <h3 class="destination__name">Ama Dablam Viewpoint</h3>
+            <p class="destination__location">Khumbu, Nepal</p>
+            <p class="destination__text">
+              A high approach walk to the viewpoint below one of the most
+              recognisable peaks in the Himalaya. Thin air and a slow pace, with
+              the whole valley opening up behind you as you climb.
+            </p>
+            <div class="destination__meta">
+              <span class="badge badge--expert">
+                <span class="badge__marker" aria-hidden="true"></span>Expert
+              </span>
+              <span class="text-muted">24.1 km &middot; 1,860 m ascent</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WHY CHOOSE US
+         ================================================================ -->
+    <section class="section page-sunken">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Why choose us?</p>
+          <h2>Built by people who walk these routes</h2>
+        </div>
+
+        <div class="feature-grid">
+
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 19l6-14 4 9 3-5 5 10z"></path>
+              </svg>
+            </div>
+            <h3 class="feature__title">Routes you can trust</h3>
+            <p class="feature__text">
+              Every trail is walked and measured before it goes live, so the
+              distance, ascent and difficulty rating match what you will
+              actually meet on the ground.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M15.5 8.5l-2 5-5 2 2-5z"></path>
+              </svg>
+            </div>
+            <h3 class="feature__title">Plan the whole day</h3>
+            <p class="feature__text">
+              Check the forecast against the trailhead, save a route to your
+              plan and export a GPX file for your watch before you leave the
+              last of the phone signal behind.
+            </p>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 7l-8-4-8 4 8 4 8-4z"></path>
+                <path d="M4 12l8 4 8-4"></path>
+                <path d="M4 17l8 4 8-4"></path>
+              </svg>
+            </div>
+            <h3 class="feature__title">Keep a summit log</h3>
+            <p class="feature__text">
+              Record each hike with the date, the time it took and your own
+              notes, and build a record of everywhere your boots have been.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p class="text-muted">&copy; 2026 Ridgeline</p>
+      <div class="site-footer__top">
+        <div>
+          <a class="site-nav__brand" href="index.html">Ridgeline</a>
+          <p class="site-footer__tagline">
+            Mapped mountain routes, current conditions and a log of every
+            summit you reach.
+          </p>
+        </div>
+
+        <nav class="site-footer__links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="pages/explore.html">Explore Mountains</a>
+          <a href="#destinations">Hiking Destinations</a>
+          <a href="pages/about.html">About</a>
+          <a href="pages/login.html">Log in</a>
+          <a href="pages/register.html">Register</a>
+        </nav>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="text-muted">&copy; 2026 Ridgeline. All rights reserved.</p>
+      </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/nav.js"></script>
 </body>
 </html>
