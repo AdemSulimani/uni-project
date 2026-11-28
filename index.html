@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ridgeline — Mountain Hiking &amp; Exploration</title>
-  <meta name="description" content="Discover, plan and record mountain hikes.">
+  <meta name="description" content="Discover mountain trails, plan your route and explore new places on foot.">
 
   <!-- Poppins. preconnect to both hosts: the CSS comes from googleapis,
        the font files themselves from gstatic. -->
@@ -19,58 +19,51 @@
   <a class="skip-link visually-hidden" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <nav class="site-nav container" aria-label="Main">
+    <nav class="site-nav site-nav--collapsible container" aria-label="Main">
       <a class="site-nav__brand" href="index.html">Ridgeline</a>
-      <ul class="site-nav__list">
-        <li><a href="index.html" aria-current="page">Trails</a></li>
-        <li><a href="pages/about.html">About</a></li>
-        <li><a href="pages/styleguide.html">Style guide</a></li>
-        <li><a href="pages/login.html">Log in</a></li>
-        <li><a href="pages/register.html">Register</a></li>
+
+      <button class="nav-toggle" type="button" id="nav-toggle"
+              aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <ul class="site-nav__list" id="nav-menu">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="pages/explore.html">Explore Mountains</a></li>
+        <li><a href="#destinations">Hiking Destinations</a></li>
+        <li><a class="site-nav__cta" href="pages/login.html">Login / Register</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main" class="container section">
-    <p class="eyebrow">Alpine region &middot; 14.2 km</p>
-    <h1 class="display">Find your next ridgeline</h1>
-    <p class="lead">
-      Search hundreds of mapped routes, check conditions before you set out,
-      and keep a log of every summit you reach.
-    </p>
+  <main id="main">
 
-    <!-- One accent CTA, paired with a secondary. See docs/design-system.md. -->
-    <div class="btn-group" style="margin-top: var(--space-lg)">
-      <a class="btn btn--accent btn--lg" href="pages/styleguide.html">Plan your route</a>
-      <a class="btn btn--secondary btn--lg" href="pages/about.html">How it works</a>
-    </div>
+    <!-- ================================================================
+         HERO
+         ================================================================ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__content">
+          <p class="eyebrow">Mountain hiking &amp; exploration</p>
+          <h1 class="display hero__title">Discover the Mountains. Explore the Unknown.</h1>
+          <p class="hero__text">
+            Every ridge hides a view nobody has described to you yet. Ridgeline
+            maps the routes, the ascent and the conditions, so you can leave the
+            planning behind and spend the day walking into country you have
+            never seen before.
+          </p>
 
-    <div class="prose" style="margin-top: var(--space-2xl)">
-      <h2>Typography scale</h2>
-      <p>
-        Body copy is set in Poppins at 16&nbsp;px with a 1.6 line-height. The tall
-        x-height of the typeface means tighter leading reads as cramped, so body
-        text stays generous while headings pull in with negative tracking.
-      </p>
+          <div class="btn-group hero__actions">
+            <a class="btn btn--accent btn--lg" href="pages/explore.html">Explore Now</a>
+            <a class="btn btn--inverse btn--lg" href="#destinations">See destinations</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <h3>Heading level three</h3>
-      <p>
-        Long-form trail descriptions use the <code>.prose</code> class, which caps
-        the measure at 68 characters so lines stay comfortable to scan.
-      </p>
-
-      <h4>Heading level four</h4>
-      <p>
-        The <code>.lead</code> class above sets an introductory paragraph at
-        18&nbsp;px in muted granite.
-      </p>
-
-      <h6>Overline heading</h6>
-      <p>
-        Level six is repurposed as an uppercase label with wide tracking, useful
-        for section markers like difficulty or region.
-      </p>
-    </div>
   </main>
 
   <footer class="site-footer">
@@ -79,6 +72,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/nav.js"></script>
 </body>
 </html>
