@@ -302,6 +302,74 @@
   text-underline-offset: 0.3em;
 }
 
+/* Call-to-action item at the end of the nav, e.g. "Login / Register". */
+.site-nav__list .site-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: var(--space-2xs) var(--space-md);
+  background-color: var(--pine-600);
+  color: var(--text-on-brand);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition);
+}
+
+.site-nav__list .site-nav__cta:hover {
+  background-color: var(--pine-700);
+  color: var(--text-on-brand);
+}
+
+/* --- Mobile nav toggle ---------------------------------------------------
+   Opt-in: only a nav carrying .site-nav--collapsible collapses on small
+   screens, because only those pages ship the toggle button and the script.
+   ------------------------------------------------------------------------ */
+
+.nav-toggle {
+  display: none;   /* desktop default — the full list is already visible */
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: var(--space-xs);
+  background-color: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-strong);
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 48em) {
+  .site-nav--collapsible .nav-toggle {
+    display: flex;
+  }
+
+  /* Hidden until the button sets .is-open. */
+  .site-nav--collapsible .site-nav__list {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-sm);
+  }
+
+  .site-nav--collapsible .site-nav__list.is-open {
+    display: flex;
+  }
+
+  .site-nav--collapsible .site-nav__list .site-nav__cta {
+    justify-content: center;
+  }
+}
+
 .site-footer {
   margin-top: auto;
   padding-block: var(--space-lg);
