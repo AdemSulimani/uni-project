@@ -377,6 +377,47 @@
   border-top: 1px solid var(--border);
 }
 
+/* Footer with navigation above the copyright line. */
+.site-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.site-footer__tagline {
+  max-width: 32ch;
+  margin-top: var(--space-xs);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-lg);
+}
+
+.site-footer__links a {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.site-footer__links a:hover {
+  color: var(--pine-600);
+  text-decoration: underline;
+}
+
+.site-footer__bottom {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+}
+
 /* ==========================================================================
    FORMS — labels and text inputs
    ========================================================================== */
