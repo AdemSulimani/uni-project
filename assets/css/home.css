@@ -145,3 +145,46 @@
   margin-top: auto;
   padding-top: var(--space-lg);
 }
+
+/* ==========================================================================
+   WHY CHOOSE US — three short features
+   Set on the sunken beige-grey surface so it separates from the white
+   destination section above it without needing a border.
+   ========================================================================== */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-xl);
+}
+
+.feature__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--space-md);
+  background-color: var(--pine-50);
+  border-radius: var(--radius-full);
+  color: var(--pine-600);
+}
+
+.feature__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feature__title {
+  font-size: var(--text-xl);
+}
+
+.feature__text {
+  margin-top: var(--space-xs);
+  color: var(--text-muted);
+}
