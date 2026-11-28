@@ -1,0 +1,67 @@
+/* ==========================================================================
+   HOME — hero, destination cards, feature list
+   Only the home page loads these sections. Depends on tokens.css + base.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   HERO
+   --------------------------------------------------------------------------
+   A photograph with text on top. The dark gradient is not decoration: white
+   type on bare photography fails contrast the moment the sky is bright, so
+   the overlay guarantees a readable background no matter the image.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 34rem;
+  padding-block: var(--space-3xl);
+  background-color: var(--pine-900);   /* shows while the photo loads */
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(10, 36, 25, 0.86) 0%,
+      rgba(10, 36, 25, 0.62) 45%,
+      rgba(10, 36, 25, 0.35) 100%
+    ),
+    url("../images/hero-mountains.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+}
+
+.hero__content {
+  max-width: 36rem;
+}
+
+.hero .eyebrow {
+  color: var(--pine-200);
+}
+
+.hero__title {
+  color: #FFFFFF;
+}
+
+.hero__text {
+  margin-top: var(--space-md);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--granite-100);
+}
+
+.hero__actions {
+  margin-top: var(--space-xl);
+}
+
+@media (max-width: 48em) {
+  .hero {
+    min-height: 26rem;
+    padding-block: var(--space-2xl);
+    /* Narrow screens put the text over the middle of the photo, so the
+       overlay goes flat instead of fading out to the right. */
+    background-image:
+      linear-gradient(rgba(10, 36, 25, 0.78), rgba(10, 36, 25, 0.78)),
+      url("../images/hero-mountains.jpg");
+  }
+}
