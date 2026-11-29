@@ -16,6 +16,76 @@
 }
 
 /* ==========================================================================
+   DIFFICULTY FILTER
+   --------------------------------------------------------------------------
+   A row of pill buttons. The active one is filled pine so the current state
+   is obvious from across the room, and the rest stay outlined so the row
+   does not compete with the View Details buttons inside the cards.
+   ========================================================================== */
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.filter__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-strong);
+}
+
+.filter__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.filter__button {
+  min-height: 2.5rem;
+  padding: var(--space-2xs) var(--space-lg);
+
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--text);
+
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+              color var(--transition);
+}
+
+.filter__button:hover {
+  background-color: var(--pine-50);
+  border-color: var(--pine-300);
+  color: var(--pine-700);
+}
+
+/* Current filter. The script keeps .is-active and aria-pressed in step. */
+.filter__button.is-active {
+  background-color: var(--pine-600);
+  border-color: var(--pine-600);
+  color: var(--text-on-brand);
+}
+
+.filter__button.is-active:hover {
+  background-color: var(--pine-700);
+  border-color: var(--pine-700);
+  color: var(--text-on-brand);
+}
+
+.filter__count {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
    MOUNTAIN CARD GRID
    --------------------------------------------------------------------------
    auto-fit + minmax handles every screen size on its own: three columns on a
