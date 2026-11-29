@@ -71,3 +71,55 @@
   flex-grow: 1;   /* keeps every card's button on the same line */
   padding: var(--space-lg);
 }
+
+/* ==========================================================================
+   CARD TEXT
+   The name is an h2, which base.css sets at 34px — far too large inside a
+   card, so it is brought down to the h4 step here.
+   ========================================================================== */
+
+.mountain-card__name {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+}
+
+.mountain-card__location {
+  margin-top: var(--space-2xs);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.mountain-card__text {
+  margin-top: var(--space-sm);
+  color: var(--text);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* --- Elevation + difficulty row -----------------------------------------
+   margin-top:auto pushes this row and the button below it to the bottom of
+   the card, so cards with shorter descriptions still line up with the rest.
+   ------------------------------------------------------------------------ */
+
+.mountain-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-lg);
+}
+
+/* The number is the comparison people make between cards, so it is set in
+   the tabular-friendly weight and the strong text colour rather than muted. */
+.mountain-card__elevation {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--text-strong);
+}
+
+.mountain-card__button {
+  margin-top: var(--space-md);
+}
