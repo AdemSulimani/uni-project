@@ -1,0 +1,16 @@
+/* ==========================================================================
+   EXPLORE — page header, difficulty filter, mountain card grid
+   Only the Explore Mountains page loads these sections.
+   Depends on tokens.css + base.css + components.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   PAGE HEADER — eyebrow + title + intro above the filter
+   Measure is capped so the intro paragraph does not run the full width of a
+   desktop screen, which would make it hard to find the next line.
+   ========================================================================== */
+
+.explore-header {
+  max-width: 46rem;
+  margin-bottom: var(--space-xl);
+}
