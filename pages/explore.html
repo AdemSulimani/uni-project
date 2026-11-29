@@ -53,6 +53,33 @@
     </div>
 
     <!-- ================================================================
+         DIFFICULTY FILTER
+         Real buttons, not links: these change what is on the page rather
+         than navigating anywhere. aria-pressed tells a screen reader which
+         one is currently on.
+         ================================================================ -->
+    <div class="filter">
+      <p class="filter__label" id="filter-label">Difficulty</p>
+
+      <div class="filter__buttons" role="group" aria-labelledby="filter-label">
+        <button class="filter__button is-active" type="button"
+                data-filter="all" aria-pressed="true">All</button>
+        <button class="filter__button" type="button"
+                data-filter="easy" aria-pressed="false">Easy</button>
+        <button class="filter__button" type="button"
+                data-filter="medium" aria-pressed="false">Medium</button>
+        <button class="filter__button" type="button"
+                data-filter="hard" aria-pressed="false">Hard</button>
+      </div>
+    </div>
+
+    <!-- Announced politely when the count changes, so screen reader users
+         hear the result of pressing a filter button. -->
+    <p class="filter__count" id="filter-count" role="status">
+      Showing all 6 mountains.
+    </p>
+
+    <!-- ================================================================
          MOUNTAIN CARDS
          Each card carries data-difficulty. That attribute is what the
          filter script reads, so the filtering never depends on the text
