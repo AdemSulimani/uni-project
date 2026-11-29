@@ -109,6 +109,13 @@
   transition: box-shadow var(--transition), transform var(--transition);
 }
 
+/* The filter script hides cards with the hidden property. The browser's own
+   [hidden] rule cannot win against the display:flex above — any author rule
+   beats the user-agent stylesheet — so the card has to be hidden here. */
+.mountain-card[hidden] {
+  display: none;
+}
+
 /* Lift on hover. Subtle on purpose — the whole grid is cards, so a large
    movement would make the page feel restless. */
 .mountain-card:hover {
