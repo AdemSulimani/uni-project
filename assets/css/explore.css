@@ -14,3 +14,60 @@
   max-width: 46rem;
   margin-bottom: var(--space-xl);
 }
+
+/* ==========================================================================
+   MOUNTAIN CARD GRID
+   --------------------------------------------------------------------------
+   auto-fit + minmax handles every screen size on its own: three columns on a
+   desktop, two on a tablet, one on a phone, with no media query for the grid.
+   ========================================================================== */
+
+.mountain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--space-lg);
+}
+
+.mountain-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;   /* clips the photo to the card's rounded corners */
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+/* Lift on hover. Subtle on purpose — the whole grid is cards, so a large
+   movement would make the page feel restless. */
+.mountain-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================================================
+   CARD PHOTOGRAPH
+   Taller than the home page's destination image, because the photo is the
+   main thing being browsed here rather than a decoration on a paragraph.
+   ========================================================================== */
+
+.mountain-card__image {
+  width: 100%;
+  height: 15rem;
+  object-fit: cover;   /* fills the frame without squashing the photo */
+  background-color: var(--granite-100);
+  transition: transform var(--transition);
+}
+
+/* Slow push-in on the photo itself, clipped by the card's overflow:hidden. */
+.mountain-card:hover .mountain-card__image {
+  transform: scale(1.04);
+}
+
+.mountain-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;   /* keeps every card's button on the same line */
+  padding: var(--space-lg);
+}
