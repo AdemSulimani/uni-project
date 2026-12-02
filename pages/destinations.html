@@ -53,6 +53,98 @@
       </p>
     </div>
 
+    <!-- ================================================================
+         DESTINATION SLIDER
+         --------------------------------------------------------------
+         The markup works without JavaScript: every slide is a real list
+         item with a real image, so with the script switched off the page
+         is still four readable destinations stacked in order. The script
+         only ever adds the one-at-a-time behaviour on top.
+
+         aria-roledescription tells a screen reader this is a carousel
+         rather than a plain list, which changes how it is announced.
+         ================================================================ -->
+    <section class="slider" id="slider"
+             aria-roledescription="carousel"
+             aria-label="Hiking destinations">
+
+      <!-- The viewport is the window. The track behind it is four slides
+           wide and slides sideways; overflow:hidden crops it to one. -->
+      <div class="slider__viewport">
+        <ul class="slider__track" id="slider-track">
+
+          <li class="slide">
+            <img class="slide__image"
+                 src="../assets/images/slide-rugova.jpg"
+                 alt="The Rugova canyon seen from the air, a river gorge cutting between forested limestone walls"
+                 width="1920" height="1440">
+            <div class="slide__caption">
+              <p class="slide__count">1 / 4</p>
+              <h2 class="slide__name">Rugova</h2>
+              <p class="slide__location">Kosovo</p>
+              <p class="slide__text">
+                A twenty-five kilometre limestone gorge above Peja, with
+                cave trails, via ferrata routes and shepherds' paths that
+                climb out of the canyon into the Accursed Mountains.
+              </p>
+            </div>
+          </li>
+
+          <li class="slide">
+            <img class="slide__image"
+                 src="../assets/images/slide-theth.jpg"
+                 alt="Stone houses and a church tower on the floor of the Theth valley, ringed by steep green peaks"
+                 width="1920" height="1280" loading="lazy">
+            <div class="slide__caption">
+              <p class="slide__count">2 / 4</p>
+              <h2 class="slide__name">Theth</h2>
+              <p class="slide__location">Albania</p>
+              <p class="slide__text">
+                A stone village deep in the Albanian Alps and the start of
+                the pass to Valbona — six hours over the ridge, and the
+                best known day walk in the country.
+              </p>
+            </div>
+          </li>
+
+          <li class="slide">
+            <img class="slide__image"
+                 src="../assets/images/slide-dolomites.jpg"
+                 alt="The three rock towers of the Tre Cime di Lavaredo standing over pale scree slopes"
+                 width="1920" height="1280" loading="lazy">
+            <div class="slide__caption">
+              <p class="slide__count">3 / 4</p>
+              <h2 class="slide__name">Dolomites</h2>
+              <p class="slide__location">Italy</p>
+              <p class="slide__text">
+                Vertical limestone towers with a hut on almost every col.
+                The loop around the Tre Cime is the classic introduction,
+                and the Alta Via trails run for days beyond it.
+              </p>
+            </div>
+          </li>
+
+          <li class="slide">
+            <img class="slide__image"
+                 src="../assets/images/slide-swiss-alps.jpg"
+                 alt="The snow faces of the Eiger, Monch and Jungfrau above green alpine meadows"
+                 width="1920" height="1277" loading="lazy">
+            <div class="slide__caption">
+              <p class="slide__count">4 / 4</p>
+              <h2 class="slide__name">Swiss Alps</h2>
+              <p class="slide__location">Switzerland</p>
+              <p class="slide__text">
+                Signposted to the minute and reachable by train. The
+                balcony paths under the Eiger stay high all day without
+                ever asking for mountaineering gear.
+              </p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
