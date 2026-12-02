@@ -33,6 +33,12 @@
 
 .slider {
   position: relative;
+
+  /* The height of the photograph, kept in one place because two rules need
+     it: the image itself, and the arrows, which centre on the picture
+     rather than on the slider as a whole (the dots underneath would
+     otherwise drag them below the middle). */
+  --slide-height: clamp(18rem, 48vw, 34rem);
 }
 
 .slider__viewport {
@@ -56,15 +62,15 @@
 /* ==========================================================================
    SLIDE PHOTOGRAPH
    --------------------------------------------------------------------------
-   clamp() does the responsive work on its own: 18rem tall on a phone, 48vw
-   through the middle sizes, and capped at 34rem so the photo never grows
-   taller than a laptop screen. Every slide gets the same height, which is
-   what stops the page jumping as the slider moves.
+   --slide-height does the responsive work on its own: 18rem tall on a
+   phone, 48vw through the middle sizes, and capped at 34rem so the photo
+   never grows taller than a laptop screen. Every slide gets the same
+   height, which is what stops the page jumping as the slider moves.
    ========================================================================== */
 
 .slide__image {
   width: 100%;
-  height: clamp(18rem, 48vw, 34rem);
+  height: var(--slide-height);
   object-fit: cover;   /* fills the frame without squashing the photo */
 }
 
@@ -132,4 +138,61 @@
   max-width: 42rem;
   margin-top: var(--space-sm);
   color: var(--granite-100);
+}
+
+/* ==========================================================================
+   PREVIOUS / NEXT ARROWS
+   --------------------------------------------------------------------------
+   Round white buttons sitting on top of the photo. 3rem across clears the
+   44px touch-target minimum, which matters because these are the controls
+   people will use most on a phone.
+
+   translateY(-50%) is doing the vertical centring, so every hover or active
+   rule that touches transform has to repeat it — otherwise the button jumps
+   down by half its height the moment the mouse arrives.
+   ========================================================================== */
+
+.slider__arrow {
+  position: absolute;
+  top: calc(var(--slide-height) / 2);
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+
+  color: var(--pine-700);
+  background-color: rgba(255, 255, 255, 0.92);
+  border: none;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition),
+              box-shadow var(--transition), transform var(--transition);
+}
+
+.slider__arrow--prev { left: var(--space-md); }
+.slider__arrow--next { right: var(--space-md); }
+
+.slider__arrow:hover {
+  color: var(--pine-600);
+  background-color: #FFFFFF;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.slider__arrow:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.slider__arrow-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
