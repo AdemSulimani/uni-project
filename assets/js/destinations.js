@@ -12,6 +12,8 @@ var track = document.getElementById("slider-track");
 var slides = document.querySelectorAll(".slide");
 var prevButton = document.getElementById("slider-prev");
 var nextButton = document.getElementById("slider-next");
+var dots = document.querySelectorAll(".slider__dot");
+var statusMessage = document.getElementById("slider-status");
 
 /* Which slide is showing. Counts from 0, like the array of slides. */
 var currentSlide = 0;
@@ -33,6 +35,8 @@ function showSlide(index) {
   track.style.transform = "translateX(-" + currentSlide * 100 + "%)";
 
   hideOffscreenSlides();
+  markCurrentDot();
+  announceSlide();
 }
 
 /* The three slides outside the window are still in the page, so a screen
@@ -47,6 +51,42 @@ function hideOffscreenSlides() {
       slides[i].setAttribute("aria-hidden", "true");
     }
   }
+}
+
+/* Only one dot is current at a time, so turn the others off. The class
+   drives the styling and aria-current tells a screen reader the same
+   thing — the two must always be set together. */
+function markCurrentDot() {
+  for (var i = 0; i < dots.length; i++) {
+    if (i === currentSlide) {
+      dots[i].classList.add("is-active");
+      dots[i].setAttribute("aria-current", "true");
+    } else {
+      dots[i].classList.remove("is-active");
+      dots[i].removeAttribute("aria-current");
+    }
+  }
+}
+
+/* Fill in the hidden status line, e.g. "Slide 2 of 4: Theth, Albania."
+   The names come out of the slide itself rather than a list up here, so
+   they can never drift apart from what is on screen. */
+function announceSlide() {
+  var slide = slides[currentSlide];
+  var name = slide.querySelector(".slide__name").textContent.trim();
+  var place = slide.querySelector(".slide__location").textContent.trim();
+
+  statusMessage.textContent = "Slide " + (currentSlide + 1) + " of " +
+    slides.length + ": " + name + ", " + place + ".";
+}
+
+/* Each dot jumps straight to one slide. data-slide holds which, and it
+   arrives as text, so Number() turns "2" into 2 before it is used. */
+for (var i = 0; i < dots.length; i++) {
+  dots[i].addEventListener("click", function () {
+    // "this" is the dot that was clicked.
+    showSlide(Number(this.getAttribute("data-slide")));
+  });
 }
 
 prevButton.addEventListener("click", function () {
