@@ -1,0 +1,54 @@
+/* ==========================================================================
+   HIKING DESTINATIONS — page header, image slider, "more places" cards
+   Only the Hiking Destinations page loads these sections.
+   Depends on tokens.css + base.css + components.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   PAGE HEADER
+   Measure capped the same way as the Explore page's header, so the intro
+   paragraph never runs the full width of a desktop screen.
+   ========================================================================== */
+
+.destinations-header {
+  max-width: 46rem;
+  margin-bottom: var(--space-xl);
+}
+
+/* ==========================================================================
+   SLIDER — the frame
+   --------------------------------------------------------------------------
+   Three nested parts, and it is worth being clear about which does what:
+
+     .slider           positioning context. The arrows sit over the photo,
+                       so they need a parent to be positioned against.
+     .slider__viewport the window. One slide wide, and overflow:hidden is
+                       what crops the other three out of sight.
+     .slider__track    the strip behind the window. It is as wide as all
+                       four slides together and gets slid sideways.
+
+   Splitting it this way means the movement is one transform on the track
+   rather than four rules changing at once.
+   ========================================================================== */
+
+.slider {
+  position: relative;
+}
+
+.slider__viewport {
+  overflow: hidden;
+  background-color: var(--granite-100);   /* shows while a photo loads */
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.slider__track {
+  display: flex;
+}
+
+/* flex-basis:100% of the viewport, and no growing or shrinking, so every
+   slide is exactly one window wide however many slides there are. */
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+}
