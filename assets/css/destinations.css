@@ -321,3 +321,66 @@
   font-size: var(--text-sm);
   color: var(--text-muted);
 }
+
+/* ==========================================================================
+   TABLETS — 48em and down
+   The caption still sits on the photo here, it just needs less room: the
+   display-size name and the wide padding were set for a slide nearly three
+   times this width.
+   ========================================================================== */
+
+@media (max-width: 48em) {
+  .slide__caption {
+    padding: var(--space-2xl) var(--space-lg) var(--space-lg);
+  }
+
+  .slide__name {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* ==========================================================================
+   PHONES — 40em and down
+   --------------------------------------------------------------------------
+   The caption comes off the photograph and sits underneath it instead. On a
+   screen this narrow a four-line description is taller than the picture, and
+   the slider's overflow:hidden would simply cut the end of it off.
+
+   position:static puts the caption back in the normal flow, so it takes
+   whatever height it needs. The flex track then makes every slide as tall as
+   the longest one, and the pine background on the slide itself fills the gap
+   under the shorter captions so the whole slide still reads as one block.
+   ========================================================================== */
+
+@media (max-width: 40em) {
+  .slide {
+    background-color: var(--pine-900);
+  }
+
+  .slide__caption {
+    position: static;
+    padding: var(--space-lg);
+    background-image: none;   /* nothing left to fade over */
+  }
+
+  /* Smaller buttons, tucked closer to the edge, so they take less of a
+     narrow photo. Still 44px — the touch-target minimum. */
+  .slider__arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .slider__arrow--prev { left: var(--space-xs); }
+  .slider__arrow--next { right: var(--space-xs); }
+
+  .slider__arrow-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* A shorter frame keeps the photo and the caption under it on screen at
+     the same time. */
+  .place-card__image {
+    height: 10rem;
+  }
+}
