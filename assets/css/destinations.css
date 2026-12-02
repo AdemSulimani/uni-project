@@ -50,6 +50,19 @@
 
 .slider__track {
   display: flex;
+
+  /* The one moving part on the page. The script only ever sets this
+     transform; the animation between one value and the next is entirely
+     the browser's job, which is why it stays smooth.
+
+     transform is animated rather than `left` or `margin` on purpose: the
+     browser can move a layer on the GPU without re-laying out the page on
+     every frame, so the slide does not stutter on a phone.
+
+     Anyone who has asked their system for reduced motion gets the jump
+     cut instead — base.css shortens every transition on the site. */
+  transform: translateX(0);
+  transition: transform 500ms ease;
 }
 
 /* flex-basis:100% of the viewport, and no growing or shrinking, so every
