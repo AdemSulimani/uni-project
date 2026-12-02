@@ -97,5 +97,23 @@ nextButton.addEventListener("click", function () {
   showSlide(currentSlide + 1);
 });
 
+/* Left and right arrow keys, for anyone moving through the slider from the
+   keyboard. The listener is on the slider rather than the whole document so
+   the keys only take over while the focus is actually inside it — pressing
+   right arrow further down the page still belongs to the browser.
+
+   preventDefault stops the key from also scrolling the page sideways. */
+var slider = document.getElementById("slider");
+
+slider.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    showSlide(currentSlide - 1);
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    showSlide(currentSlide + 1);
+  }
+});
+
 /* Run once on load, so slide 1 starts out as the only one announced. */
 showSlide(0);
