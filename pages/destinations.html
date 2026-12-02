@@ -143,6 +143,58 @@
 
         </ul>
       </div>
+
+      <!-- ==============================================================
+           PREVIOUS / NEXT
+           Real buttons, not links: they change what is on the page
+           rather than navigating anywhere. The arrow is drawn in SVG and
+           hidden from screen readers, so the label inside each button is
+           what gets announced.
+           ============================================================== -->
+      <button class="slider__arrow slider__arrow--prev" type="button"
+              id="slider-prev">
+        <svg class="slider__arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+        <span class="visually-hidden">Previous destination</span>
+      </button>
+
+      <button class="slider__arrow slider__arrow--next" type="button"
+              id="slider-next">
+        <svg class="slider__arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5l7 7-7 7"></path>
+        </svg>
+        <span class="visually-hidden">Next destination</span>
+      </button>
+
+      <!-- ==============================================================
+           DOT INDICATORS
+           data-slide holds the position each dot jumps to, counting from
+           zero so it matches the array index in the script. aria-current
+           marks the one showing now; the script keeps it and .is-active
+           in step.
+           ============================================================== -->
+      <div class="slider__dots" id="slider-dots" role="group"
+           aria-label="Choose a destination">
+        <button class="slider__dot is-active" type="button"
+                data-slide="0" aria-current="true">
+          <span class="visually-hidden">Rugova, Kosovo</span>
+        </button>
+        <button class="slider__dot" type="button" data-slide="1">
+          <span class="visually-hidden">Theth, Albania</span>
+        </button>
+        <button class="slider__dot" type="button" data-slide="2">
+          <span class="visually-hidden">Dolomites, Italy</span>
+        </button>
+        <button class="slider__dot" type="button" data-slide="3">
+          <span class="visually-hidden">Swiss Alps, Switzerland</span>
+        </button>
+      </div>
+
+      <!-- Announced politely when the slide changes. Sighted users can
+           already see the move, so this message is for screen readers
+           only. -->
+      <p class="visually-hidden" id="slider-status" role="status"></p>
     </section>
 
   </main>
