@@ -260,3 +260,64 @@
   width: 1.75rem;
   background-color: var(--pine-600);
 }
+
+/* ==========================================================================
+   MORE PLACES TO EXPLORE
+   --------------------------------------------------------------------------
+   Same card family as the rest of the site — white, hairline border, lifts
+   on hover — but smaller all round, because this row is a footnote to the
+   slider rather than a second feature. auto-fit handles every screen width
+   on its own: three across on a desktop, two on a tablet, one on a phone.
+   ========================================================================== */
+
+.more-places {
+  margin-top: var(--space-3xl);
+}
+
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-lg);
+}
+
+.place-card {
+  overflow: hidden;   /* clips the photo to the card's rounded corners */
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.place-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.place-card__image {
+  width: 100%;
+  height: 11rem;
+  object-fit: cover;
+  background-color: var(--granite-100);
+  transition: transform var(--transition);
+}
+
+/* Slow push-in on the photo, clipped by the card's overflow:hidden. */
+.place-card:hover .place-card__image {
+  transform: scale(1.05);
+}
+
+.place-card__body {
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+}
+
+/* base.css sets h3 at 28px, too large for a card this size. */
+.place-card__name {
+  font-size: var(--text-xl);
+}
+
+.place-card__location {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
