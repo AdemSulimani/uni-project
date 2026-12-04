@@ -19,7 +19,7 @@
      --inverse    white on dark. For hero sections over summit photography.
      --danger     destructive only: Delete route, Remove from log.
 
-   Min-height is 2.75rem (44px) on the default size to meet the recommended
+   Min-height is 44px (44px) on the default size to meet the recommended
    touch-target minimum — this platform will get heavy phone use on trail.
    ========================================================================== */
 
@@ -30,7 +30,7 @@
   justify-content: center;
   gap: var(--space-xs);
 
-  min-height: 2.75rem;
+  min-height: 44px;
   padding: var(--space-sm) var(--space-lg);
 
   font-family: inherit;
@@ -125,14 +125,14 @@
 
 /* --- Sizes --------------------------------------------------------------- */
 .btn--sm {
-  min-height: 2.25rem;
+  min-height: 36px;
   padding: var(--space-2xs) var(--space-md);
   font-size: var(--text-sm);
   border-radius: var(--radius-sm);
 }
 
 .btn--lg {
-  min-height: 3.25rem;
+  min-height: 52px;
   padding: var(--space-sm) var(--space-xl);
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
@@ -147,14 +147,14 @@
 /* Icon-only. REQUIRES an aria-label, or it is unusable by screen reader. */
 .btn--icon {
   padding: 0;
-  width: 2.75rem;
-  min-height: 2.75rem;
+  width: 44px;
+  min-height: 44px;
   border-radius: var(--radius-full);
 }
 
 .btn--icon.btn--sm {
-  width: 2.25rem;
-  min-height: 2.25rem;
+  width: 36px;
+  min-height: 36px;
 }
 
 /* Inline SVG inside a button — scales with the label, never shrinks. */
@@ -219,8 +219,8 @@
 
 /* Marker inherits the badge's colour via currentColor. */
 .badge__marker {
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 8px;
+  height: 8px;
   flex-shrink: 0;
   background-color: currentColor;
 }
@@ -306,7 +306,7 @@
 .site-nav__list .site-nav__cta {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
+  min-height: 36px;
   padding: var(--space-2xs) var(--space-md);
   background-color: var(--pine-600);
   color: var(--text-on-brand);
@@ -329,8 +329,8 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 2.75rem;
-  min-height: 2.75rem;
+  width: 44px;
+  min-height: 44px;
   padding: var(--space-xs);
   background-color: transparent;
   border: 1px solid var(--border-strong);
@@ -346,7 +346,7 @@
   border-radius: var(--radius-full);
 }
 
-@media (max-width: 48em) {
+@media (max-width: 768px) {
   .site-nav--collapsible .nav-toggle {
     display: flex;
   }
@@ -433,7 +433,7 @@
 .input {
   display: block;
   width: 100%;
-  min-height: 2.75rem;
+  min-height: 44px;
   padding: var(--space-sm);
   background-color: var(--surface);
   border: 1px solid var(--border-strong);
@@ -466,7 +466,7 @@
 }
 
 .auth {
-  max-width: 28rem;
+  max-width: 448px;
   margin-left: auto;
   margin-right: auto;
 }

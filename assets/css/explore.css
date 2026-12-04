@@ -11,7 +11,7 @@
    ========================================================================== */
 
 .explore-header {
-  max-width: 46rem;
+  max-width: 736px;
   margin-bottom: var(--space-xl);
 }
 
@@ -43,7 +43,7 @@
 }
 
 .filter__button {
-  min-height: 2.5rem;
+  min-height: 40px;
   padding: var(--space-2xs) var(--space-lg);
 
   font-size: var(--text-sm);
@@ -94,7 +94,7 @@
 
 .mountain-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
   gap: var(--space-lg);
 }
 
@@ -131,7 +131,7 @@
 
 .mountain-card__image {
   width: 100%;
-  height: 15rem;
+  height: 240px;
   object-fit: cover;   /* fills the frame without squashing the photo */
   background-color: var(--granite-100);
   transition: transform var(--transition);
@@ -216,14 +216,14 @@
 /* ==========================================================================
    PHONES
    --------------------------------------------------------------------------
-   The rest of the site breaks at 48em, which is where the nav collapses. The
+   The rest of the site breaks at 768px, which is where the nav collapses. The
    grid here needs nothing at that width — auto-fit has already dropped to a
    single column by then. What does need help is the narrowest phones, where
    four difficulty pills no longer fit on one line, so this block breaks much
    later than the site default.
    ========================================================================== */
 
-@media (max-width: 30em) {
+@media (max-width: 480px) {
   /* Label above the buttons rather than beside them, to give the row of
      pills the full width of the screen. */
   .filter {
@@ -242,6 +242,6 @@
   /* A shorter frame keeps the photo prominent without pushing the card's
      name and button below the fold on every single card. */
   .mountain-card__image {
-    height: 12rem;
+    height: 192px;
   }
 }
