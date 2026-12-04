@@ -263,11 +263,8 @@
 
 /* ==========================================================================
    MORE PLACES TO EXPLORE
-   --------------------------------------------------------------------------
-   Same card family as the rest of the site — white, hairline border, lifts
-   on hover — but smaller all round, because this row is a footnote to the
-   slider rather than a second feature. auto-fit handles every screen width
-   on its own: three across on a desktop, two on a tablet, one on a phone.
+   A quieter row of cards under the slider. The cards are the shared .card in
+   components.css; only the grid and the photo height belong to this page.
    ========================================================================== */
 
 .more-places {
@@ -280,46 +277,10 @@
   gap: var(--space-lg);
 }
 
-.place-card {
-  overflow: hidden;   /* clips the photo to the card's rounded corners */
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition), transform var(--transition);
-}
-
-.place-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-
-.place-card-image {
-  width: 100%;
+/* Shorter photo than the other pages — this row is a footnote to the slider
+   above it rather than a second feature. */
+.place-grid .card-image {
   height: 176px;
-  object-fit: cover;
-  background-color: var(--granite-100);
-  transition: transform var(--transition);
-}
-
-/* Slow push-in on the photo, clipped by the card's overflow:hidden. */
-.place-card:hover .place-card-image {
-  transform: scale(1.05);
-}
-
-.place-card-body {
-  padding: var(--space-md) var(--space-lg) var(--space-lg);
-}
-
-/* base.css sets h3 at 28px, too large for a card this size. */
-.place-card-name {
-  font-size: var(--text-xl);
-}
-
-.place-card-location {
-  margin-top: var(--space-2xs);
-  font-size: var(--text-sm);
-  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -380,7 +341,7 @@
 
   /* A shorter frame keeps the photo and the caption under it on screen at
      the same time. */
-  .place-card-image {
+  .place-grid .card-image {
     height: 160px;
   }
 }

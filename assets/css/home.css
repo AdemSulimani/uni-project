@@ -92,58 +92,10 @@
   gap: var(--space-lg);
 }
 
-.destination {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;   /* clips the photo to the card's rounded corners */
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition), transform var(--transition);
-}
-
-.destination:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-
-.destination-image {
-  width: 100%;
+/* The cards themselves are the shared .card in components.css. Only the
+   photo height is specific to this page. */
+.destination-grid .card-image {
   height: 208px;
-  object-fit: cover;   /* fills the frame without squashing the photo */
-  background-color: var(--granite-100);
-}
-
-.destination-body {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;   /* keeps every card's footer row on the same line */
-  padding: var(--space-lg);
-}
-
-.destination-name {
-  font-size: var(--text-xl);
-}
-
-.destination-location {
-  margin-top: var(--space-2xs);
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-}
-
-.destination-text {
-  margin-top: var(--space-sm);
-  color: var(--text);
-}
-
-.destination-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-top: auto;
-  padding-top: var(--space-lg);
 }
 
 /* ==========================================================================

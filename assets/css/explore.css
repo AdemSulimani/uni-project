@@ -98,100 +98,22 @@
   gap: var(--space-lg);
 }
 
-.mountain-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;   /* clips the photo to the card's rounded corners */
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition), transform var(--transition);
-}
-
-/* The filter script hides cards with the hidden property. The browser's own
-   [hidden] rule cannot win against the display:flex above — any author rule
-   beats the user-agent stylesheet — so the card has to be hidden here. */
-.mountain-card[hidden] {
-  display: none;
-}
-
-/* Lift on hover. Subtle on purpose — the whole grid is cards, so a large
-   movement would make the page feel restless. */
-.mountain-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-
-/* ==========================================================================
-   CARD PHOTOGRAPH
-   Taller than the home page's destination image, because the photo is the
-   main thing being browsed here rather than a decoration on a paragraph.
-   ========================================================================== */
-
-.mountain-card-image {
-  width: 100%;
+/* The cards themselves are the shared .card in components.css. Taller photo
+   than the home page, because the photo is the main thing being browsed. */
+.mountain-grid .card-image {
   height: 240px;
-  object-fit: cover;   /* fills the frame without squashing the photo */
-  background-color: var(--granite-100);
-  transition: transform var(--transition);
 }
 
-/* Slow push-in on the photo itself, clipped by the card's overflow:hidden. */
-.mountain-card:hover .mountain-card-image {
-  transform: scale(1.04);
-}
-
-.mountain-card-body {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;   /* keeps every card's button on the same line */
-  padding: var(--space-lg);
-}
-
-/* ==========================================================================
-   CARD TEXT
-   The name is an h2, which base.css sets at 34px — far too large inside a
-   card, so it is brought down to the h4 step here.
-   ========================================================================== */
-
-.mountain-card-name {
-  font-size: var(--text-xl);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-normal);
-}
-
-.mountain-card-location {
-  margin-top: var(--space-2xs);
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-}
-
-.mountain-card-text {
-  margin-top: var(--space-sm);
-  color: var(--text);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-}
-
-/* --- Elevation + difficulty row -----------------------------------------
-   margin-top:auto pushes this row and the button below it to the bottom of
-   the card, so cards with shorter descriptions still line up with the rest.
-   ------------------------------------------------------------------------ */
-
-.mountain-card-facts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;   /* sits the badge on the figure's baseline edge */
+/* Elevation on the left, difficulty badge on the right, sitting on the same
+   bottom edge. Every other page's card footer just runs left to right. */
+.mountain-grid .card-footer {
+  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-sm);
-  margin-top: auto;
-  padding-top: var(--space-lg);
 }
 
 /* The number is the comparison people make between cards, so it is set large
    and in the strong text colour rather than muted. */
-.mountain-card-elevation {
+.elevation {
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
@@ -200,17 +122,14 @@
 
 /* Small caption above the figure. Without it "2,656 m" is only meaningful
    to someone who already knows what the number is measuring. */
-.mountain-card-fact-label {
+.elevation-label {
   display: block;
   font-size: var(--text-xs);
+  /* The surrounding .elevation is semibold; the caption should not be. */
   font-weight: var(--weight-regular);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wide);
   color: var(--text-muted);
-}
-
-.mountain-card-button {
-  margin-top: var(--space-md);
 }
 
 /* ==========================================================================
@@ -241,7 +160,7 @@
 
   /* A shorter frame keeps the photo prominent without pushing the card's
      name and button below the fold on every single card. */
-  .mountain-card-image {
+  .mountain-grid .card-image {
     height: 192px;
   }
 }

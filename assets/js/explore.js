@@ -7,7 +7,7 @@
    it is filterable straight away. */
 
 const filterButtons = document.querySelectorAll(".filter-button");
-const mountainCards = document.querySelectorAll(".mountain-card");
+const mountainCards = document.querySelectorAll(".mountain-grid .card");
 const countMessage = document.getElementById("filter-count");
 
 /* Show the cards matching one difficulty, and hide the rest.

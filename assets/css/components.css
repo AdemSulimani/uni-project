@@ -415,7 +415,9 @@
   flex-grow: 1;
 }
 
-.card {
+/* The white box the login and register forms sit in. Named apart from .card
+   below, which is the photo card used across the rest of the site. */
+.form-card {
   margin-top: var(--space-lg);
   padding: var(--space-xl);
   background-color: var(--surface);
@@ -437,4 +439,99 @@
 .form-note {
   margin-top: var(--space-lg);
   color: var(--text-muted);
+}
+
+/* ==========================================================================
+   CARDS
+   --------------------------------------------------------------------------
+   One card for the whole site: a photo on top, text underneath, and a small
+   lift on hover. The home page, Explore Mountains and Hiking Destinations
+   all use these same classes.
+
+       <article class="card">
+         <img class="card-image" src="..." alt="...">
+         <div class="card-body">
+           <h3 class="card-name">Durmitor</h3>
+           <p class="card-location">Montenegro</p>
+         </div>
+       </article>
+
+   The photo's height is NOT set here, because each page wants a different
+   one. Every page sets it next to its own grid.
+   ========================================================================== */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;   /* clips the photo to the card's rounded corners */
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+/* Lift on hover. Small on purpose — a whole grid of cards moving a long way
+   would make the page feel restless. */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* The Explore filter hides cards with the hidden property. An author rule
+   always beats the browser's own [hidden] rule, so the display:flex above
+   would otherwise keep the card on screen. */
+.card[hidden] {
+  display: none;
+}
+
+.card-image {
+  width: 100%;
+  object-fit: cover;   /* fills the frame without squashing the photo */
+  background-color: var(--granite-100);   /* shows while the photo loads */
+  transition: transform var(--transition);
+}
+
+/* Slow push-in on the photo, clipped by the card's overflow: hidden. */
+.card:hover .card-image {
+  transform: scale(1.05);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;   /* keeps every card's bottom row on the same line */
+  padding: var(--space-lg);
+}
+
+/* base.css sets h2 at 34px and h3 at 28px. Both are too big in a card. */
+.card-name {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.card-location {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.card-text {
+  margin-top: var(--space-sm);
+  color: var(--text);
+}
+
+/* The row at the bottom of a card. margin-top:auto pushes it down, so cards
+   with short descriptions still line up with the taller ones beside them. */
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-lg);
+}
+
+.card-button {
+  margin-top: var(--space-md);
 }
