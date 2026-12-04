@@ -114,23 +114,7 @@
   background-color: var(--pine-50);
 }
 
-.btn--danger {
-  background-color: var(--signal-danger);
-  color: #FFFFFF;
-}
-
-.btn--danger:hover {
-  background-color: var(--signal-danger-strong);
-}
-
 /* --- Sizes --------------------------------------------------------------- */
-.btn--sm {
-  min-height: 36px;
-  padding: var(--space-2xs) var(--space-md);
-  font-size: var(--text-sm);
-  border-radius: var(--radius-sm);
-}
-
 .btn--lg {
   min-height: 52px;
   padding: var(--space-sm) var(--space-xl);
@@ -142,31 +126,6 @@
 /* Full width — the default for buttons in mobile forms. */
 .btn--block {
   width: 100%;
-}
-
-/* Icon-only. REQUIRES an aria-label, or it is unusable by screen reader. */
-.btn--icon {
-  padding: 0;
-  width: 44px;
-  min-height: 44px;
-  border-radius: var(--radius-full);
-}
-
-.btn--icon.btn--sm {
-  width: 36px;
-  min-height: 36px;
-}
-
-/* Inline SVG inside a button — scales with the label, never shrinks. */
-.btn__icon {
-  width: 1.15em;
-  height: 1.15em;
-  flex-shrink: 0;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* --- Disabled ------------------------------------------------------------ */

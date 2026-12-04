@@ -129,8 +129,7 @@ p + ol {
   color: var(--text-muted);
 }
 
-.text-muted  { color: var(--text-muted); }
-.text-strong { font-weight: var(--weight-semibold); }
+.text-muted { color: var(--text-muted); }
 
 /* --- Links --------------------------------------------------------------- */
 a {
@@ -160,20 +159,12 @@ a:hover {
   padding-inline: var(--layout-gutter);
 }
 
-.container--narrow {
-  max-width: var(--layout-narrow);
-}
-
 .section {
   padding-block: var(--space-2xl);
 }
 
 .page-sunken {
   background-color: var(--surface-sunken);
-}
-
-.stack > * + * {
-  margin-top: var(--space-md);
 }
 
 /* --- Accessibility helpers ----------------------------------------------- */

@@ -15,7 +15,6 @@
 
   /* --- Pine — primary brand. Conifer forest, trail signage, "go". ------- */
   --pine-50:  #EEF6F1;
-  --pine-100: #D7E9DF;
   --pine-200: #AFD3BF;
   --pine-300: #7FB79B;
   --pine-400: #4F9674;
@@ -32,51 +31,28 @@
   --granite-200: #DCE3E7;
   --granite-300: #C0CAD1;
   --granite-400: #94A2AC;
-  --granite-500: #6B7A86;
   --granite-600: #4E5C67;   /* lightest that still passes AA on white */
-  --granite-700: #3A454E;
   --granite-800: #262E35;
   --granite-900: #161C21;
 
   /* --- Ember — accent / CTA. Summit sunrise, trail blaze markers. ------- */
   --ember-50:  #FDF3EA;
-  --ember-100: #FAE2CC;
-  --ember-200: #F4C294;
-  --ember-300: #EDA25F;
-  --ember-400: #E5853A;
   --ember-500: #D4701F;
   --ember-600: #B05A17;   /* accent action — 4.9:1 on white text */
   --ember-700: #8A4612;
 
   /* --- Sky — information, links, altitude/water data. ------------------- */
   --sky-50:  #EDF6FA;
-  --sky-100: #D3E8F2;
-  --sky-500: #2E7FA8;
   --sky-600: #236487;   /* 6.5:1 on white text */
   --sky-700: #1A4D68;
-
-  /* --- Clay — supporting earth tone for illustration / map fills. ------- */
-  --clay-100: #F2EBE4;
-  --clay-300: #D4BFA9;
-  --clay-500: #9C7B59;
-
-  /* --- Signal — feedback states. --------------------------------------- */
-  --signal-danger:  #B4232B;   /* 6.5:1 on white text */
-  --signal-danger-strong: #8E1A21;   /* destructive hover */
-  --signal-warning: #9A6700;
-  --signal-success: #1B7F4B;
 
   /* ======================================================================
      2. SEMANTIC ALIASES — what components actually use
      ====================================================================== */
 
   /* --- Surfaces --------------------------------------------------------- */
-  --surface:          #FFFFFF;
-  --surface-sunken:   var(--granite-50);
-  --surface-raised:   #FFFFFF;
-  --surface-inverse:  var(--pine-900);
-  --surface-brand:    var(--pine-600);
-  --surface-accent:   var(--ember-50);
+  --surface:        #FFFFFF;
+  --surface-sunken: var(--granite-50);
 
   /* --- Text ------------------------------------------------------------- */
   --text:           var(--granite-800);   /* body — 12.5:1 on white */
@@ -84,13 +60,11 @@
   --text-muted:     var(--granite-600);   /* captions, meta — 6.9:1 */
   --text-on-brand:  #FFFFFF;
   --text-on-accent: #FFFFFF;
-  --text-inverse:   var(--granite-100);
   --text-link:      var(--sky-600);
 
   /* --- Borders ---------------------------------------------------------- */
   --border:        var(--granite-200);
   --border-strong: var(--granite-300);
-  --border-brand:  var(--pine-600);
 
   /* --- Focus ring — must stay visible on every background -------------- */
   --focus-ring:        var(--ember-500);
@@ -140,7 +114,6 @@
   --shadow-lg: 0 12px 28px rgba(22, 28, 33, 0.14);
 
   --layout-max:    1140px;
-  --layout-narrow: 720px;
   --layout-gutter: var(--space-md);
 
   --transition: 160ms ease;
@@ -158,7 +131,6 @@
      ====================================================================== */
   --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "Consolas", monospace;
 
   --weight-regular:  400;
   --weight-medium:   500;
