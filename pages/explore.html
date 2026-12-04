@@ -16,23 +16,23 @@
 <body>
   <a class="skip-link visually-hidden" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <nav class="site-nav site-nav--collapsible container" aria-label="Main">
-      <a class="site-nav__brand" href="../index.html">Ridgeline</a>
+  <header class="header">
+    <nav class="nav nav-collapsible container" aria-label="Main">
+      <a class="nav-brand" href="../index.html">Ridgeline</a>
 
       <button class="nav-toggle" type="button" id="nav-toggle"
               aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
         <span class="visually-hidden">Menu</span>
       </button>
 
-      <ul class="site-nav__list" id="nav-menu">
+      <ul class="nav-list" id="nav-menu">
         <li><a href="../index.html">Home</a></li>
         <li><a href="explore.html" aria-current="page">Explore Mountains</a></li>
         <li><a href="destinations.html">Hiking Destinations</a></li>
-        <li><a class="site-nav__cta" href="login.html">Login / Register</a></li>
+        <li><a class="nav-cta" href="login.html">Login / Register</a></li>
       </ul>
     </nav>
   </header>
@@ -59,23 +59,23 @@
          one is currently on.
          ================================================================ -->
     <div class="filter">
-      <p class="filter__label" id="filter-label">Difficulty</p>
+      <p class="filter-label" id="filter-label">Difficulty</p>
 
-      <div class="filter__buttons" role="group" aria-labelledby="filter-label">
-        <button class="filter__button is-active" type="button"
+      <div class="filter-buttons" role="group" aria-labelledby="filter-label">
+        <button class="filter-button active" type="button"
                 data-filter="all" aria-pressed="true">All</button>
-        <button class="filter__button" type="button"
+        <button class="filter-button" type="button"
                 data-filter="easy" aria-pressed="false">Easy</button>
-        <button class="filter__button" type="button"
+        <button class="filter-button" type="button"
                 data-filter="medium" aria-pressed="false">Medium</button>
-        <button class="filter__button" type="button"
+        <button class="filter-button" type="button"
                 data-filter="hard" aria-pressed="false">Hard</button>
       </div>
     </div>
 
     <!-- Announced politely when the count changes, so screen reader users
          hear the result of pressing a filter button. -->
-    <p class="filter__count" id="filter-count" role="status">
+    <p class="filter-count" id="filter-count" role="status">
       Showing all 6 mountains.
     </p>
 
@@ -88,158 +88,158 @@
     <div class="mountain-grid" id="mountain-grid">
 
       <article class="mountain-card" data-difficulty="medium">
-        <img class="mountain-card__image"
+        <img class="mountain-card-image"
              src="../assets/images/mountain-gjeravica.jpg"
              alt="A hiker walking up the grassy summit ridge of Gjeravica towards its rocky crest"
              width="960" height="720" loading="lazy">
-        <div class="mountain-card__body">
-          <h2 class="mountain-card__name">Gjeravica</h2>
-          <p class="mountain-card__location">Kosovo</p>
-          <p class="mountain-card__text">
+        <div class="mountain-card-body">
+          <h2 class="mountain-card-name">Gjeravica</h2>
+          <p class="mountain-card-location">Kosovo</p>
+          <p class="mountain-card-text">
             The highest peak in Kosovo, reached by a long grassy ridge walk
             that passes a string of glacial lakes on the way up.
           </p>
-          <div class="mountain-card__facts">
-            <p class="mountain-card__elevation">
-              <span class="mountain-card__fact-label">Elevation</span>
+          <div class="mountain-card-facts">
+            <p class="mountain-card-elevation">
+              <span class="mountain-card-fact-label">Elevation</span>
               2,656 m
             </p>
-            <span class="badge badge--moderate">
-              <span class="badge__marker" aria-hidden="true"></span>Medium
+            <span class="badge badge-moderate">
+              <span class="badge-marker" aria-hidden="true"></span>Medium
             </span>
           </div>
-          <a class="btn btn--primary btn--block mountain-card__button"
+          <a class="btn btn-primary btn-block mountain-card-button"
              href="#" aria-label="View details for Gjeravica">View Details</a>
         </div>
       </article>
 
       <article class="mountain-card" data-difficulty="medium">
-        <img class="mountain-card__image"
+        <img class="mountain-card-image"
              src="../assets/images/mountain-bjeshket-e-nemuna.jpg"
              alt="Red and brown alpine ridges above a green valley in the Accursed Mountains"
              width="960" height="691" loading="lazy">
-        <div class="mountain-card__body">
-          <h2 class="mountain-card__name">Bjeshkët e Nemuna</h2>
-          <p class="mountain-card__location">Kosovo</p>
-          <p class="mountain-card__text">
+        <div class="mountain-card-body">
+          <h2 class="mountain-card-name">Bjeshkët e Nemuna</h2>
+          <p class="mountain-card-location">Kosovo</p>
+          <p class="mountain-card-text">
             The Accursed Mountains, shared with Albania and Montenegro. Maja
             Jezercë tops the range, and the Peaks of the Balkans trail crosses
             all three countries.
           </p>
-          <div class="mountain-card__facts">
-            <p class="mountain-card__elevation">
-              <span class="mountain-card__fact-label">Elevation</span>
+          <div class="mountain-card-facts">
+            <p class="mountain-card-elevation">
+              <span class="mountain-card-fact-label">Elevation</span>
               2,694 m
             </p>
-            <span class="badge badge--moderate">
-              <span class="badge__marker" aria-hidden="true"></span>Medium
+            <span class="badge badge-moderate">
+              <span class="badge-marker" aria-hidden="true"></span>Medium
             </span>
           </div>
-          <a class="btn btn--primary btn--block mountain-card__button"
+          <a class="btn btn-primary btn-block mountain-card-button"
              href="#" aria-label="View details for Bjeshkët e Nemuna">View Details</a>
         </div>
       </article>
 
       <article class="mountain-card" data-difficulty="easy">
-        <img class="mountain-card__image"
+        <img class="mountain-card-image"
              src="../assets/images/mountain-sharr.jpg"
              alt="A green forested valley in the Sharr Mountains with a village and distant ridges"
              width="960" height="720" loading="lazy">
-        <div class="mountain-card__body">
-          <h2 class="mountain-card__name">Sharr Mountains</h2>
-          <p class="mountain-card__location">Kosovo</p>
-          <p class="mountain-card__text">
+        <div class="mountain-card-body">
+          <h2 class="mountain-card-name">Sharr Mountains</h2>
+          <p class="mountain-card-location">Kosovo</p>
+          <p class="mountain-card-text">
             Wide pastures and gentle forest paths around Prevalla, with Bistra
             as the high point on the Kosovo side. A good first mountain day.
           </p>
-          <div class="mountain-card__facts">
-            <p class="mountain-card__elevation">
-              <span class="mountain-card__fact-label">Elevation</span>
+          <div class="mountain-card-facts">
+            <p class="mountain-card-elevation">
+              <span class="mountain-card-fact-label">Elevation</span>
               2,640 m
             </p>
-            <span class="badge badge--easy">
-              <span class="badge__marker" aria-hidden="true"></span>Easy
+            <span class="badge badge-easy">
+              <span class="badge-marker" aria-hidden="true"></span>Easy
             </span>
           </div>
-          <a class="btn btn--primary btn--block mountain-card__button"
+          <a class="btn btn-primary btn-block mountain-card-button"
              href="#" aria-label="View details for the Sharr Mountains">View Details</a>
         </div>
       </article>
 
       <article class="mountain-card" data-difficulty="hard">
-        <img class="mountain-card__image"
+        <img class="mountain-card-image"
              src="../assets/images/mountain-everest.jpg"
              alt="The summit of Mount Everest lit orange at sunset beside the snow walls of Nuptse"
              width="960" height="640" loading="lazy">
-        <div class="mountain-card__body">
-          <h2 class="mountain-card__name">Mount Everest</h2>
-          <p class="mountain-card__location">Nepal</p>
-          <p class="mountain-card__text">
+        <div class="mountain-card-body">
+          <h2 class="mountain-card-name">Mount Everest</h2>
+          <p class="mountain-card-location">Nepal</p>
+          <p class="mountain-card-text">
             The highest point on Earth. The Base Camp trek alone takes two
             weeks of walking and a careful acclimatisation schedule.
           </p>
-          <div class="mountain-card__facts">
-            <p class="mountain-card__elevation">
-              <span class="mountain-card__fact-label">Elevation</span>
+          <div class="mountain-card-facts">
+            <p class="mountain-card-elevation">
+              <span class="mountain-card-fact-label">Elevation</span>
               8,849 m
             </p>
-            <span class="badge badge--hard">
-              <span class="badge__marker" aria-hidden="true"></span>Hard
+            <span class="badge badge-hard">
+              <span class="badge-marker" aria-hidden="true"></span>Hard
             </span>
           </div>
-          <a class="btn btn--primary btn--block mountain-card__button"
+          <a class="btn btn-primary btn-block mountain-card-button"
              href="#" aria-label="View details for Mount Everest">View Details</a>
         </div>
       </article>
 
       <article class="mountain-card" data-difficulty="hard">
-        <img class="mountain-card__image"
+        <img class="mountain-card-image"
              src="../assets/images/mountain-mont-blanc.jpg"
              alt="The snow dome of Mont Blanc at dusk under a lenticular cloud"
              width="960" height="540" loading="lazy">
-        <div class="mountain-card__body">
-          <h2 class="mountain-card__name">Mont Blanc</h2>
-          <p class="mountain-card__location">France / Italy</p>
-          <p class="mountain-card__text">
+        <div class="mountain-card-body">
+          <h2 class="mountain-card-name">Mont Blanc</h2>
+          <p class="mountain-card-location">France / Italy</p>
+          <p class="mountain-card-text">
             The highest summit in the Alps. The Tour du Mont Blanc circles it
             in eleven days without ever needing a rope.
           </p>
-          <div class="mountain-card__facts">
-            <p class="mountain-card__elevation">
-              <span class="mountain-card__fact-label">Elevation</span>
+          <div class="mountain-card-facts">
+            <p class="mountain-card-elevation">
+              <span class="mountain-card-fact-label">Elevation</span>
               4,806 m
             </p>
-            <span class="badge badge--hard">
-              <span class="badge__marker" aria-hidden="true"></span>Hard
+            <span class="badge badge-hard">
+              <span class="badge-marker" aria-hidden="true"></span>Hard
             </span>
           </div>
-          <a class="btn btn--primary btn--block mountain-card__button"
+          <a class="btn btn-primary btn-block mountain-card-button"
              href="#" aria-label="View details for Mont Blanc">View Details</a>
         </div>
       </article>
 
       <article class="mountain-card" data-difficulty="hard">
-        <img class="mountain-card__image"
+        <img class="mountain-card-image"
              src="../assets/images/mountain-matterhorn.jpg"
              alt="The snow-covered pyramid of the Matterhorn against a blue sky"
              width="960" height="640" loading="lazy">
-        <div class="mountain-card__body">
-          <h2 class="mountain-card__name">Matterhorn</h2>
-          <p class="mountain-card__location">Switzerland</p>
-          <p class="mountain-card__text">
+        <div class="mountain-card-body">
+          <h2 class="mountain-card-name">Matterhorn</h2>
+          <p class="mountain-card-location">Switzerland</p>
+          <p class="mountain-card-text">
             The most recognisable peak in the Alps. Walkers get as far as the
             Hörnli Hut; the ridge above it is a climb, not a hike.
           </p>
-          <div class="mountain-card__facts">
-            <p class="mountain-card__elevation">
-              <span class="mountain-card__fact-label">Elevation</span>
+          <div class="mountain-card-facts">
+            <p class="mountain-card-elevation">
+              <span class="mountain-card-fact-label">Elevation</span>
               4,478 m
             </p>
-            <span class="badge badge--hard">
-              <span class="badge__marker" aria-hidden="true"></span>Hard
+            <span class="badge badge-hard">
+              <span class="badge-marker" aria-hidden="true"></span>Hard
             </span>
           </div>
-          <a class="btn btn--primary btn--block mountain-card__button"
+          <a class="btn btn-primary btn-block mountain-card-button"
              href="#" aria-label="View details for the Matterhorn">View Details</a>
         </div>
       </article>
@@ -248,18 +248,18 @@
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container">
-      <div class="site-footer__top">
+      <div class="footer-top">
         <div>
-          <a class="site-nav__brand" href="../index.html">Ridgeline</a>
-          <p class="site-footer__tagline">
+          <a class="nav-brand" href="../index.html">Ridgeline</a>
+          <p class="footer-tagline">
             Mapped mountain routes, current conditions and a log of every
             summit you reach.
           </p>
         </div>
 
-        <nav class="site-footer__links" aria-label="Footer">
+        <nav class="footer-links" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="explore.html">Explore Mountains</a>
           <a href="destinations.html">Hiking Destinations</a>
@@ -269,7 +269,7 @@
         </nav>
       </div>
 
-      <div class="site-footer__bottom">
+      <div class="footer-bottom">
         <p class="text-muted">&copy; 2026 Ridgeline. All rights reserved.</p>
       </div>
     </div>

@@ -6,7 +6,7 @@
    mountains has to be repeated here in JavaScript. Add a card to the HTML and
    it is filterable straight away. */
 
-const filterButtons = document.querySelectorAll(".filter__button");
+const filterButtons = document.querySelectorAll(".filter-button");
 const mountainCards = document.querySelectorAll(".mountain-card");
 const countMessage = document.getElementById("filter-count");
 
@@ -57,9 +57,9 @@ function setActiveButton(activeButton) {
     const isActive = button === activeButton;
 
     if (isActive) {
-      button.classList.add("is-active");
+      button.classList.add("active");
     } else {
-      button.classList.remove("is-active");
+      button.classList.remove("active");
     }
 
     button.setAttribute("aria-pressed", isActive ? "true" : "false");

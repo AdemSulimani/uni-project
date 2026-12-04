@@ -1,7 +1,7 @@
 /* Hiking Destinations — the image slider.
 
    How it works, in one sentence: all four slides sit side by side in a strip
-   (.slider__track) and the script slides the whole strip sideways, so showing
+   (.slider-track) and the script slides the whole strip sideways, so showing
    slide 3 means moving the strip left by 300% of its own window.
 
    Nothing about the destinations is repeated in here. The script counts the
@@ -12,7 +12,7 @@ const track = document.getElementById("slider-track");
 const slides = document.querySelectorAll(".slide");
 const prevButton = document.getElementById("slider-prev");
 const nextButton = document.getElementById("slider-next");
-const dots = document.querySelectorAll(".slider__dot");
+const dots = document.querySelectorAll(".slider-dot");
 const statusMessage = document.getElementById("slider-status");
 const slider = document.getElementById("slider");
 
@@ -33,7 +33,7 @@ function showSlide(index) {
   }
 
   // One slide is 100% of the window, so slide 2 sits at -200%. The CSS
-  // transition on .slider__track is what makes the move smooth.
+  // transition on .slider-track is what makes the move smooth.
   track.style.transform = "translateX(-" + currentSlide * 100 + "%)";
 
   hideOffscreenSlides();
@@ -61,10 +61,10 @@ function hideOffscreenSlides() {
 function markCurrentDot() {
   for (let i = 0; i < dots.length; i++) {
     if (i === currentSlide) {
-      dots[i].classList.add("is-active");
+      dots[i].classList.add("active");
       dots[i].setAttribute("aria-current", "true");
     } else {
-      dots[i].classList.remove("is-active");
+      dots[i].classList.remove("active");
       dots[i].removeAttribute("aria-current");
     }
   }
@@ -75,8 +75,8 @@ function markCurrentDot() {
    they can never drift apart from what is on screen. */
 function announceSlide() {
   const slide = slides[currentSlide];
-  const name = slide.querySelector(".slide__name").textContent.trim();
-  const place = slide.querySelector(".slide__location").textContent.trim();
+  const name = slide.querySelector(".slide-name").textContent.trim();
+  const place = slide.querySelector(".slide-location").textContent.trim();
 
   statusMessage.textContent = "Slide " + (currentSlide + 1) + " of " +
     slides.length + ": " + name + ", " + place + ".";

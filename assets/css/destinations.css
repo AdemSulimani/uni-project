@@ -22,9 +22,9 @@
 
      .slider           positioning context. The arrows sit over the photo,
                        so they need a parent to be positioned against.
-     .slider__viewport the window. One slide wide, and overflow:hidden is
+     .slider-viewport the window. One slide wide, and overflow:hidden is
                        what crops the other three out of sight.
-     .slider__track    the strip behind the window. It is as wide as all
+     .slider-track    the strip behind the window. It is as wide as all
                        four slides together and gets slid sideways.
 
    Splitting it this way means the movement is one transform on the track
@@ -41,14 +41,14 @@
   --slide-height: clamp(288px, 48vw, 544px);
 }
 
-.slider__viewport {
+.slider-viewport {
   overflow: hidden;
   background-color: var(--granite-100);   /* shows while a photo loads */
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
 }
 
-.slider__track {
+.slider-track {
   display: flex;
 
   /* The one moving part on the page. The script only ever sets this
@@ -81,7 +81,7 @@
    height, which is what stops the page jumping as the slider moves.
    ========================================================================== */
 
-.slide__image {
+.slide-image {
   width: 100%;
   height: var(--slide-height);
   object-fit: cover;   /* fills the frame without squashing the photo */
@@ -96,7 +96,7 @@
    so the picture is not boxed in.
    ========================================================================== */
 
-.slide__caption {
+.slide-caption {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
@@ -115,7 +115,7 @@
    and not as the first line of the description.
    ------------------------------------------------------------------------ */
 
-.slide__count {
+.slide-count {
   display: inline-flex;
   padding: var(--space-2xs) var(--space-sm);
 
@@ -128,7 +128,7 @@
   border-radius: var(--radius-full);
 }
 
-.slide__name {
+.slide-name {
   margin-top: var(--space-sm);
   font-size: var(--text-3xl);
   font-weight: var(--weight-bold);
@@ -136,7 +136,7 @@
   color: #FFFFFF;
 }
 
-.slide__location {
+.slide-location {
   margin-top: var(--space-2xs);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
@@ -147,7 +147,7 @@
 
 /* Capped measure. Without it the description would run the full width of a
    desktop slide, which is far too long a line to read comfortably. */
-.slide__text {
+.slide-text {
   max-width: 672px;
   margin-top: var(--space-sm);
   color: var(--granite-100);
@@ -165,7 +165,7 @@
    down by half its height the moment the mouse arrives.
    ========================================================================== */
 
-.slider__arrow {
+.slider-arrow {
   position: absolute;
   top: calc(var(--slide-height) / 2);
   transform: translateY(-50%);
@@ -186,21 +186,21 @@
               box-shadow var(--transition), transform var(--transition);
 }
 
-.slider__arrow--prev { left: var(--space-md); }
-.slider__arrow--next { right: var(--space-md); }
+.slider-arrow-prev { left: var(--space-md); }
+.slider-arrow-next { right: var(--space-md); }
 
-.slider__arrow:hover {
+.slider-arrow:hover {
   color: var(--pine-600);
   background-color: #FFFFFF;
   box-shadow: var(--shadow-lg);
   transform: translateY(-50%) scale(1.08);
 }
 
-.slider__arrow:active {
+.slider-arrow:active {
   transform: translateY(-50%) scale(0.96);
 }
 
-.slider__arrow-icon {
+.slider-arrow-icon {
   width: 24px;
   height: 24px;
   fill: none;
@@ -222,14 +222,14 @@
    colour, so the position is still obvious in greyscale.
    ========================================================================== */
 
-.slider__dots {
+.slider-dots {
   display: flex;
   justify-content: center;
   gap: var(--space-2xs);
   margin-top: var(--space-lg);
 }
 
-.slider__dot {
+.slider-dot {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -241,7 +241,7 @@
   cursor: pointer;
 }
 
-.slider__dot::before {
+.slider-dot::before {
   content: "";
   display: block;
   width: 10px;
@@ -251,12 +251,12 @@
   transition: width var(--transition), background-color var(--transition);
 }
 
-.slider__dot:hover::before {
+.slider-dot:hover::before {
   background-color: var(--pine-400);
 }
 
-/* The script keeps .is-active and aria-current in step. */
-.slider__dot.is-active::before {
+/* The script keeps .active and aria-current in step. */
+.slider-dot.active::before {
   width: 28px;
   background-color: var(--pine-600);
 }
@@ -294,7 +294,7 @@
   box-shadow: var(--shadow-lg);
 }
 
-.place-card__image {
+.place-card-image {
   width: 100%;
   height: 176px;
   object-fit: cover;
@@ -303,20 +303,20 @@
 }
 
 /* Slow push-in on the photo, clipped by the card's overflow:hidden. */
-.place-card:hover .place-card__image {
+.place-card:hover .place-card-image {
   transform: scale(1.05);
 }
 
-.place-card__body {
+.place-card-body {
   padding: var(--space-md) var(--space-lg) var(--space-lg);
 }
 
 /* base.css sets h3 at 28px, too large for a card this size. */
-.place-card__name {
+.place-card-name {
   font-size: var(--text-xl);
 }
 
-.place-card__location {
+.place-card-location {
   margin-top: var(--space-2xs);
   font-size: var(--text-sm);
   color: var(--text-muted);
@@ -330,11 +330,11 @@
    ========================================================================== */
 
 @media (max-width: 768px) {
-  .slide__caption {
+  .slide-caption {
     padding: var(--space-2xl) var(--space-lg) var(--space-lg);
   }
 
-  .slide__name {
+  .slide-name {
     font-size: var(--text-2xl);
   }
 }
@@ -357,7 +357,7 @@
     background-color: var(--pine-900);
   }
 
-  .slide__caption {
+  .slide-caption {
     position: static;
     padding: var(--space-lg);
     background-image: none;   /* nothing left to fade over */
@@ -365,22 +365,22 @@
 
   /* Smaller buttons, tucked closer to the edge, so they take less of a
      narrow photo. Still 44px — the touch-target minimum. */
-  .slider__arrow {
+  .slider-arrow {
     width: 44px;
     height: 44px;
   }
 
-  .slider__arrow--prev { left: var(--space-xs); }
-  .slider__arrow--next { right: var(--space-xs); }
+  .slider-arrow-prev { left: var(--space-xs); }
+  .slider-arrow-next { right: var(--space-xs); }
 
-  .slider__arrow-icon {
+  .slider-arrow-icon {
     width: 20px;
     height: 20px;
   }
 
   /* A shorter frame keeps the photo and the caption under it on screen at
      the same time. */
-  .place-card__image {
+  .place-card-image {
     height: 160px;
   }
 }

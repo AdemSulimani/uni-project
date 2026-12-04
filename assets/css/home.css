@@ -31,7 +31,7 @@
   color: #FFFFFF;
 }
 
-.hero__content {
+.hero-content {
   max-width: 656px;
 }
 
@@ -39,18 +39,18 @@
   color: var(--pine-200);
 }
 
-.hero__title {
+.hero-title {
   color: #FFFFFF;
 }
 
-.hero__text {
+.hero-text {
   margin-top: var(--space-md);
   font-size: var(--text-lg);
   line-height: var(--leading-relaxed);
   color: var(--granite-100);
 }
 
-.hero__actions {
+.hero-actions {
   margin-top: var(--space-xl);
 }
 
@@ -108,36 +108,36 @@
   box-shadow: var(--shadow-lg);
 }
 
-.destination__image {
+.destination-image {
   width: 100%;
   height: 208px;
   object-fit: cover;   /* fills the frame without squashing the photo */
   background-color: var(--granite-100);
 }
 
-.destination__body {
+.destination-body {
   display: flex;
   flex-direction: column;
   flex-grow: 1;   /* keeps every card's footer row on the same line */
   padding: var(--space-lg);
 }
 
-.destination__name {
+.destination-name {
   font-size: var(--text-xl);
 }
 
-.destination__location {
+.destination-location {
   margin-top: var(--space-2xs);
   color: var(--text-muted);
   font-size: var(--text-sm);
 }
 
-.destination__text {
+.destination-text {
   margin-top: var(--space-sm);
   color: var(--text);
 }
 
-.destination__meta {
+.destination-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -158,7 +158,7 @@
   gap: var(--space-xl);
 }
 
-.feature__icon {
+.feature-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -170,7 +170,7 @@
   color: var(--pine-600);
 }
 
-.feature__icon svg {
+.feature-icon svg {
   width: 24px;
   height: 24px;
   fill: none;
@@ -180,11 +180,11 @@
   stroke-linejoin: round;
 }
 
-.feature__title {
+.feature-title {
   font-size: var(--text-xl);
 }
 
-.feature__text {
+.feature-text {
   margin-top: var(--space-xs);
   color: var(--text-muted);
 }

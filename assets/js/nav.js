@@ -7,7 +7,7 @@ const navMenu = document.getElementById("nav-menu");
 
 if (navToggle && navMenu) {
   navToggle.addEventListener("click", function () {
-    const isOpen = navMenu.classList.toggle("is-open");
+    const isOpen = navMenu.classList.toggle("open");
 
     // Tell screen readers whether the menu is showing.
     navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
@@ -18,7 +18,7 @@ if (navToggle && navMenu) {
 
   for (const link of navLinks) {
     link.addEventListener("click", function () {
-      navMenu.classList.remove("is-open");
+      navMenu.classList.remove("open");
       navToggle.setAttribute("aria-expanded", "false");
     });
   }

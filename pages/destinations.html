@@ -16,23 +16,23 @@
 <body>
   <a class="skip-link visually-hidden" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <nav class="site-nav site-nav--collapsible container" aria-label="Main">
-      <a class="site-nav__brand" href="../index.html">Ridgeline</a>
+  <header class="header">
+    <nav class="nav nav-collapsible container" aria-label="Main">
+      <a class="nav-brand" href="../index.html">Ridgeline</a>
 
       <button class="nav-toggle" type="button" id="nav-toggle"
               aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
         <span class="visually-hidden">Menu</span>
       </button>
 
-      <ul class="site-nav__list" id="nav-menu">
+      <ul class="nav-list" id="nav-menu">
         <li><a href="../index.html">Home</a></li>
         <li><a href="explore.html">Explore Mountains</a></li>
         <li><a href="destinations.html" aria-current="page">Hiking Destinations</a></li>
-        <li><a class="site-nav__cta" href="login.html">Login / Register</a></li>
+        <li><a class="nav-cta" href="login.html">Login / Register</a></li>
       </ul>
     </nav>
   </header>
@@ -70,19 +70,19 @@
 
       <!-- The viewport is the window. The track behind it is four slides
            wide and slides sideways; overflow:hidden crops it to one. -->
-      <div class="slider__viewport">
-        <ul class="slider__track" id="slider-track">
+      <div class="slider-viewport">
+        <ul class="slider-track" id="slider-track">
 
           <li class="slide">
-            <img class="slide__image"
+            <img class="slide-image"
                  src="../assets/images/slide-rugova.jpg"
                  alt="The Rugova canyon seen from the air, a river gorge cutting between forested limestone walls"
                  width="1920" height="1440">
-            <div class="slide__caption">
-              <p class="slide__count">1 / 4</p>
-              <h2 class="slide__name">Rugova</h2>
-              <p class="slide__location">Kosovo</p>
-              <p class="slide__text">
+            <div class="slide-caption">
+              <p class="slide-count">1 / 4</p>
+              <h2 class="slide-name">Rugova</h2>
+              <p class="slide-location">Kosovo</p>
+              <p class="slide-text">
                 A twenty-five kilometre limestone gorge above Peja, with
                 cave trails, via ferrata routes and shepherds' paths that
                 climb out of the canyon into the Accursed Mountains.
@@ -91,15 +91,15 @@
           </li>
 
           <li class="slide">
-            <img class="slide__image"
+            <img class="slide-image"
                  src="../assets/images/slide-theth.jpg"
                  alt="Stone houses and a church tower on the floor of the Theth valley, ringed by steep green peaks"
                  width="1920" height="1280" loading="lazy">
-            <div class="slide__caption">
-              <p class="slide__count">2 / 4</p>
-              <h2 class="slide__name">Theth</h2>
-              <p class="slide__location">Albania</p>
-              <p class="slide__text">
+            <div class="slide-caption">
+              <p class="slide-count">2 / 4</p>
+              <h2 class="slide-name">Theth</h2>
+              <p class="slide-location">Albania</p>
+              <p class="slide-text">
                 A stone village deep in the Albanian Alps and the start of
                 the pass to Valbona — six hours over the ridge, and the
                 best known day walk in the country.
@@ -108,15 +108,15 @@
           </li>
 
           <li class="slide">
-            <img class="slide__image"
+            <img class="slide-image"
                  src="../assets/images/slide-dolomites.jpg"
                  alt="The three rock towers of the Tre Cime di Lavaredo standing over pale scree slopes"
                  width="1920" height="1280" loading="lazy">
-            <div class="slide__caption">
-              <p class="slide__count">3 / 4</p>
-              <h2 class="slide__name">Dolomites</h2>
-              <p class="slide__location">Italy</p>
-              <p class="slide__text">
+            <div class="slide-caption">
+              <p class="slide-count">3 / 4</p>
+              <h2 class="slide-name">Dolomites</h2>
+              <p class="slide-location">Italy</p>
+              <p class="slide-text">
                 Vertical limestone towers with a hut on almost every col.
                 The loop around the Tre Cime is the classic introduction,
                 and the Alta Via trails run for days beyond it.
@@ -125,15 +125,15 @@
           </li>
 
           <li class="slide">
-            <img class="slide__image"
+            <img class="slide-image"
                  src="../assets/images/slide-swiss-alps.jpg"
                  alt="The snow faces of the Eiger, Monch and Jungfrau above green alpine meadows"
                  width="1920" height="1277" loading="lazy">
-            <div class="slide__caption">
-              <p class="slide__count">4 / 4</p>
-              <h2 class="slide__name">Swiss Alps</h2>
-              <p class="slide__location">Switzerland</p>
-              <p class="slide__text">
+            <div class="slide-caption">
+              <p class="slide-count">4 / 4</p>
+              <h2 class="slide-name">Swiss Alps</h2>
+              <p class="slide-location">Switzerland</p>
+              <p class="slide-text">
                 Signposted to the minute and reachable by train. The
                 balcony paths under the Eiger stay high all day without
                 ever asking for mountaineering gear.
@@ -151,17 +151,17 @@
            hidden from screen readers, so the label inside each button is
            what gets announced.
            ============================================================== -->
-      <button class="slider__arrow slider__arrow--prev" type="button"
+      <button class="slider-arrow slider-arrow-prev" type="button"
               id="slider-prev">
-        <svg class="slider__arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="slider-arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M15 5l-7 7 7 7"></path>
         </svg>
         <span class="visually-hidden">Previous destination</span>
       </button>
 
-      <button class="slider__arrow slider__arrow--next" type="button"
+      <button class="slider-arrow slider-arrow-next" type="button"
               id="slider-next">
-        <svg class="slider__arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="slider-arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M9 5l7 7-7 7"></path>
         </svg>
         <span class="visually-hidden">Next destination</span>
@@ -171,22 +171,22 @@
            DOT INDICATORS
            data-slide holds the position each dot jumps to, counting from
            zero so it matches the array index in the script. aria-current
-           marks the one showing now; the script keeps it and .is-active
+           marks the one showing now; the script keeps it and .active
            in step.
            ============================================================== -->
-      <div class="slider__dots" id="slider-dots" role="group"
+      <div class="slider-dots" id="slider-dots" role="group"
            aria-label="Choose a destination">
-        <button class="slider__dot is-active" type="button"
+        <button class="slider-dot active" type="button"
                 data-slide="0" aria-current="true">
           <span class="visually-hidden">Rugova, Kosovo</span>
         </button>
-        <button class="slider__dot" type="button" data-slide="1">
+        <button class="slider-dot" type="button" data-slide="1">
           <span class="visually-hidden">Theth, Albania</span>
         </button>
-        <button class="slider__dot" type="button" data-slide="2">
+        <button class="slider-dot" type="button" data-slide="2">
           <span class="visually-hidden">Dolomites, Italy</span>
         </button>
-        <button class="slider__dot" type="button" data-slide="3">
+        <button class="slider-dot" type="button" data-slide="3">
           <span class="visually-hidden">Swiss Alps, Switzerland</span>
         </button>
       </div>
@@ -215,35 +215,35 @@
       <div class="place-grid">
 
         <article class="place-card">
-          <img class="place-card__image"
+          <img class="place-card-image"
                src="../assets/images/place-valbona.jpg"
                alt="The wide stony riverbed of the Valbona valley below forested ridges"
                width="960" height="640" loading="lazy">
-          <div class="place-card__body">
-            <h3 class="place-card__name">Valbona Valley</h3>
-            <p class="place-card__location">Tropoja, Albania</p>
+          <div class="place-card-body">
+            <h3 class="place-card-name">Valbona Valley</h3>
+            <p class="place-card-location">Tropoja, Albania</p>
           </div>
         </article>
 
         <article class="place-card">
-          <img class="place-card__image"
+          <img class="place-card-image"
                src="../assets/images/place-durmitor.jpg"
                alt="The grey limestone peaks of the Durmitor range under a clear sky"
                width="960" height="369" loading="lazy">
-          <div class="place-card__body">
-            <h3 class="place-card__name">Durmitor</h3>
-            <p class="place-card__location">Žabljak, Montenegro</p>
+          <div class="place-card-body">
+            <h3 class="place-card-name">Durmitor</h3>
+            <p class="place-card-location">Žabljak, Montenegro</p>
           </div>
         </article>
 
         <article class="place-card">
-          <img class="place-card__image"
+          <img class="place-card-image"
                src="../assets/images/place-mangart.jpg"
                alt="A long view over the Julian Alps from the summit road on Mangart"
                width="960" height="335" loading="lazy">
-          <div class="place-card__body">
-            <h3 class="place-card__name">Mangart</h3>
-            <p class="place-card__location">Julian Alps, Slovenia</p>
+          <div class="place-card-body">
+            <h3 class="place-card-name">Mangart</h3>
+            <p class="place-card-location">Julian Alps, Slovenia</p>
           </div>
         </article>
 
@@ -252,18 +252,18 @@
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container">
-      <div class="site-footer__top">
+      <div class="footer-top">
         <div>
-          <a class="site-nav__brand" href="../index.html">Ridgeline</a>
-          <p class="site-footer__tagline">
+          <a class="nav-brand" href="../index.html">Ridgeline</a>
+          <p class="footer-tagline">
             Mapped mountain routes, current conditions and a log of every
             summit you reach.
           </p>
         </div>
 
-        <nav class="site-footer__links" aria-label="Footer">
+        <nav class="footer-links" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="explore.html">Explore Mountains</a>
           <a href="destinations.html">Hiking Destinations</a>
@@ -273,7 +273,7 @@
         </nav>
       </div>
 
-      <div class="site-footer__bottom">
+      <div class="footer-bottom">
         <p class="text-muted">&copy; 2026 Ridgeline. All rights reserved.</p>
       </div>
     </div>
