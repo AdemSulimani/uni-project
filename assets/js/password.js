@@ -1,5 +1,7 @@
-var toggleButton = document.getElementById("toggle-password");
-var passwordInput = document.getElementById("password");
+/* Show / hide the password on the login and register forms. */
+
+const toggleButton = document.getElementById("toggle-password");
+const passwordInput = document.getElementById("password");
 
 if (toggleButton && passwordInput) {
   toggleButton.addEventListener("click", function () {

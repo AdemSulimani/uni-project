@@ -6,19 +6,18 @@
    mountains has to be repeated here in JavaScript. Add a card to the HTML and
    it is filterable straight away. */
 
-var filterButtons = document.querySelectorAll(".filter__button");
-var mountainCards = document.querySelectorAll(".mountain-card");
-var countMessage = document.getElementById("filter-count");
+const filterButtons = document.querySelectorAll(".filter__button");
+const mountainCards = document.querySelectorAll(".mountain-card");
+const countMessage = document.getElementById("filter-count");
 
 /* Show the cards matching one difficulty, and hide the rest.
    "all" is the special case that shows everything. */
 function showMountains(difficulty) {
-  var shownCount = 0;
+  let shownCount = 0;
 
-  for (var i = 0; i < mountainCards.length; i++) {
-    var card = mountainCards[i];
-    var matches = difficulty === "all" ||
-                  card.getAttribute("data-difficulty") === difficulty;
+  for (const card of mountainCards) {
+    const matches = difficulty === "all" ||
+                    card.getAttribute("data-difficulty") === difficulty;
 
     // The hidden property also removes the card from the grid layout,
     // so the remaining cards close the gap instead of leaving a hole.
@@ -38,7 +37,7 @@ function updateCount(shownCount, difficulty) {
     return;
   }
 
-  var word = shownCount === 1 ? "mountain" : "mountains";
+  const word = shownCount === 1 ? "mountain" : "mountains";
 
   if (shownCount === 0) {
     countMessage.textContent = "No mountains match that difficulty yet.";
@@ -54,23 +53,24 @@ function updateCount(shownCount, difficulty) {
    The class drives the styling and aria-pressed tells a screen reader the
    same thing — the two must always be set together. */
 function setActiveButton(activeButton) {
-  for (var i = 0; i < filterButtons.length; i++) {
-    var isActive = filterButtons[i] === activeButton;
+  for (const button of filterButtons) {
+    const isActive = button === activeButton;
 
     if (isActive) {
-      filterButtons[i].classList.add("is-active");
+      button.classList.add("is-active");
     } else {
-      filterButtons[i].classList.remove("is-active");
+      button.classList.remove("is-active");
     }
 
-    filterButtons[i].setAttribute("aria-pressed", isActive ? "true" : "false");
+    button.setAttribute("aria-pressed", isActive ? "true" : "false");
   }
 }
 
-for (var i = 0; i < filterButtons.length; i++) {
-  filterButtons[i].addEventListener("click", function () {
-    // "this" is the button that was clicked.
-    setActiveButton(this);
-    showMountains(this.getAttribute("data-filter"));
+/* `for ... of` gives us the button itself instead of a counter, so the click
+   handler can just use `button` — no need for `this`. */
+for (const button of filterButtons) {
+  button.addEventListener("click", function () {
+    setActiveButton(button);
+    showMountains(button.getAttribute("data-filter"));
   });
 }

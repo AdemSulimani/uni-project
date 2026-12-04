@@ -8,27 +8,29 @@
    slides it finds in the HTML, so adding a fifth one to the page is enough to
    make it work — no JavaScript to edit. */
 
-var track = document.getElementById("slider-track");
-var slides = document.querySelectorAll(".slide");
-var prevButton = document.getElementById("slider-prev");
-var nextButton = document.getElementById("slider-next");
-var dots = document.querySelectorAll(".slider__dot");
-var statusMessage = document.getElementById("slider-status");
+const track = document.getElementById("slider-track");
+const slides = document.querySelectorAll(".slide");
+const prevButton = document.getElementById("slider-prev");
+const nextButton = document.getElementById("slider-next");
+const dots = document.querySelectorAll(".slider__dot");
+const statusMessage = document.getElementById("slider-status");
+const slider = document.getElementById("slider");
 
-/* Which slide is showing. Counts from 0, like the array of slides. */
-var currentSlide = 0;
+/* Which slide is showing. Counts from 0, like the array of slides.
+   This one is `let` because it changes every time the slider moves. */
+let currentSlide = 0;
 
 /* Move the strip so that `index` is the slide in the window.
    Anything outside the range wraps around, so Next on the last slide goes
    back to the first and Previous on the first jumps to the last. */
 function showSlide(index) {
   if (index < 0) {
-    index = slides.length - 1;
+    currentSlide = slides.length - 1;
   } else if (index > slides.length - 1) {
-    index = 0;
+    currentSlide = 0;
+  } else {
+    currentSlide = index;
   }
-
-  currentSlide = index;
 
   // One slide is 100% of the window, so slide 2 sits at -200%. The CSS
   // transition on .slider__track is what makes the move smooth.
@@ -44,7 +46,7 @@ function showSlide(index) {
    aria-hidden on the ones that are out of sight keeps what is announced in
    step with what is visible. */
 function hideOffscreenSlides() {
-  for (var i = 0; i < slides.length; i++) {
+  for (let i = 0; i < slides.length; i++) {
     if (i === currentSlide) {
       slides[i].removeAttribute("aria-hidden");
     } else {
@@ -57,7 +59,7 @@ function hideOffscreenSlides() {
    drives the styling and aria-current tells a screen reader the same
    thing — the two must always be set together. */
 function markCurrentDot() {
-  for (var i = 0; i < dots.length; i++) {
+  for (let i = 0; i < dots.length; i++) {
     if (i === currentSlide) {
       dots[i].classList.add("is-active");
       dots[i].setAttribute("aria-current", "true");
@@ -72,20 +74,22 @@ function markCurrentDot() {
    The names come out of the slide itself rather than a list up here, so
    they can never drift apart from what is on screen. */
 function announceSlide() {
-  var slide = slides[currentSlide];
-  var name = slide.querySelector(".slide__name").textContent.trim();
-  var place = slide.querySelector(".slide__location").textContent.trim();
+  const slide = slides[currentSlide];
+  const name = slide.querySelector(".slide__name").textContent.trim();
+  const place = slide.querySelector(".slide__location").textContent.trim();
 
   statusMessage.textContent = "Slide " + (currentSlide + 1) + " of " +
     slides.length + ": " + name + ", " + place + ".";
 }
 
 /* Each dot jumps straight to one slide. data-slide holds which, and it
-   arrives as text, so Number() turns "2" into 2 before it is used. */
-for (var i = 0; i < dots.length; i++) {
-  dots[i].addEventListener("click", function () {
-    // "this" is the dot that was clicked.
-    showSlide(Number(this.getAttribute("data-slide")));
+   arrives as text, so Number() turns "2" into 2 before it is used.
+
+   `for ... of` gives us the dot itself instead of a counter, so the click
+   handler can just use `dot` — no need for `this`. */
+for (const dot of dots) {
+  dot.addEventListener("click", function () {
+    showSlide(Number(dot.getAttribute("data-slide")));
   });
 }
 
@@ -103,8 +107,6 @@ nextButton.addEventListener("click", function () {
    right arrow further down the page still belongs to the browser.
 
    preventDefault stops the key from also scrolling the page sideways. */
-var slider = document.getElementById("slider");
-
 slider.addEventListener("keydown", function (event) {
   if (event.key === "ArrowLeft") {
     event.preventDefault();
