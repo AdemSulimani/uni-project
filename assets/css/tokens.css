@@ -1,82 +1,70 @@
 /* ==========================================================================
-   DESIGN TOKENS — Mountain Hiking & Exploration Platform
-   --------------------------------------------------------------------------
-   Two layers, on purpose:
-     1. PALETTE  — raw colour ramps. Never used directly in components.
-     2. SEMANTIC — role-based aliases (--surface, --text, --action).
-                   Components only ever reference these.
-   Swapping a theme (e.g. dark mode) then means re-pointing layer 2 only.
+   DESIGN TOKENS
+   Every colour, size and spacing value the site uses, named once here. The
+   other stylesheets only ever use var(--something), never a raw value, so
+   changing a colour or a spacing step is a one-line edit in this file.
    ========================================================================== */
 
 :root {
-  /* ======================================================================
-     1. PALETTE
-     ====================================================================== */
-
-  /* --- Pine — primary brand. Conifer forest, trail signage, "go". ------- */
+  /* --- Colours ---------------------------------------------------------- */
+  /* Pine — the brand green. Used for buttons, links and the active state. */
   --pine-50:  #EEF6F1;
   --pine-200: #AFD3BF;
   --pine-300: #7FB79B;
   --pine-400: #4F9674;
   --pine-500: #2E7A57;
-  --pine-600: #1B5E43;   /* primary action — 7.7:1 on white text */
+  --pine-600: #1B5E43;
   --pine-700: #154A35;
   --pine-800: #0F3526;
   --pine-900: #0A2419;
 
-  /* --- Granite — neutrals. Rock, scree, alpine haze. Blue-tinted so it
-         reads colder and more mountainous than a flat grey. --------------- */
+  /* Granite — the greys, for text, borders and backgrounds. */
   --granite-50:  #F7F9FA;
   --granite-100: #EDF1F3;
   --granite-200: #DCE3E7;
   --granite-300: #C0CAD1;
   --granite-400: #94A2AC;
-  --granite-600: #4E5C67;   /* lightest that still passes AA on white */
+  --granite-600: #4E5C67;
   --granite-800: #262E35;
   --granite-900: #161C21;
 
-  /* --- Ember — accent / CTA. Summit sunrise, trail blaze markers. ------- */
+  /* Ember — the orange accent, for the main call to action. */
   --ember-50:  #FDF3EA;
   --ember-500: #D4701F;
-  --ember-600: #B05A17;   /* accent action — 4.9:1 on white text */
+  --ember-600: #B05A17;
   --ember-700: #8A4612;
 
-  /* --- Sky — information, links, altitude/water data. ------------------- */
+  /* Sky — the blue, for links. */
   --sky-50:  #EDF6FA;
-  --sky-600: #236487;   /* 6.5:1 on white text */
+  --sky-600: #236487;
   --sky-700: #1A4D68;
 
-  /* ======================================================================
-     2. SEMANTIC ALIASES — what components actually use
-     ====================================================================== */
-
-  /* --- Surfaces --------------------------------------------------------- */
+  /* --- Colours by job --------------------------------------------------
+     These are the ones the other stylesheets actually use. The names say
+     what the colour is for, so you do not have to remember which grey is
+     the body text and which is a border. */
   --surface:        #FFFFFF;
   --surface-sunken: var(--granite-50);
 
-  /* --- Text ------------------------------------------------------------- */
-  --text:           var(--granite-800);   /* body — 12.5:1 on white */
+  --text:           var(--granite-800);
   --text-strong:    var(--granite-900);   /* headings */
-  --text-muted:     var(--granite-600);   /* captions, meta — 6.9:1 */
-  --text-on-brand:  #FFFFFF;
-  --text-on-accent: #FFFFFF;
+  --text-muted:     var(--granite-600);   /* captions, meta */
+  --text-on-brand:  #FFFFFF;             /* text on a pine background */
+  --text-on-accent: #FFFFFF;             /* text on an ember background */
   --text-link:      var(--sky-600);
 
-  /* --- Borders ---------------------------------------------------------- */
   --border:        var(--granite-200);
   --border-strong: var(--granite-300);
 
-  /* --- Focus ring — must stay visible on every background -------------- */
+  /* The outline shown around whatever the keyboard has focused. */
   --focus-ring:        var(--ember-500);
   --focus-ring-width:  3px;
   --focus-ring-offset: 2px;
 
-  /* ======================================================================
-     3. TRAIL DIFFICULTY — domain tokens
-     Mirrors the green-circle / blue-square / black-diamond convention that
-     hikers already recognise, so the colour carries meaning on its own.
-     Always pair with a text label too — colour alone fails accessibility.
-     ====================================================================== */
+  /* --- Trail difficulty ------------------------------------------------
+     Green / blue / orange / black, the same order hikers already know from
+     trail signs. The badge always shows a text label as well, because
+     colour on its own is no use to a colour-blind reader. */
   --difficulty-easy:     var(--pine-500);
   --difficulty-moderate: var(--sky-600);
   --difficulty-hard:     var(--ember-600);
@@ -87,9 +75,7 @@
   --difficulty-hard-bg:     var(--ember-50);
   --difficulty-expert-bg:   var(--granite-100);
 
-  /* ======================================================================
-     4. SPACING — 4px base scale
-     ====================================================================== */
+  /* --- Spacing — all gaps and padding come from this list --------------- */
   --space-2xs:  4px;
   --space-xs:   8px;
   --space-sm:  12px;
@@ -99,36 +85,28 @@
   --space-2xl: 48px;
   --space-3xl: 72px;
 
-  /* ======================================================================
-     5. RADIUS, SHADOW, LAYOUT
-     ====================================================================== */
+  /* --- Rounded corners -------------------------------------------------- */
   --radius-sm:   4px;
   --radius-md:   8px;
   --radius-lg:   14px;
-  --radius-full: 999px;
+  --radius-full: 999px;   /* big enough to make any box a pill or a circle */
 
-  /* Shadows tinted with granite rather than pure black — keeps elevation
-     looking like haze over rock instead of a grey smudge. */
+  /* --- Shadows, from barely there to clearly lifted off the page -------- */
   --shadow-sm: 0 1px 2px rgba(22, 28, 33, 0.07);
   --shadow-md: 0 4px 12px rgba(22, 28, 33, 0.10);
   --shadow-lg: 0 12px 28px rgba(22, 28, 33, 0.14);
 
-  --layout-max:    1140px;
-  --layout-gutter: var(--space-md);
+  /* --- Page width ------------------------------------------------------- */
+  --layout-max:    1140px;   /* widest the content ever gets */
+  --layout-gutter: var(--space-md);   /* gap to the left and right edges */
 
+  /* How long hover and other changes take. Used everywhere, so the whole
+     site speeds up or slows down from this one line. */
   --transition: 160ms ease;
 
-  /* ======================================================================
-     6. TYPOGRAPHY — Poppins
-     Poppins is a geometric sans with a tall x-height and wide letterforms.
-     Two consequences baked into the scale below:
-       - it needs NEGATIVE tracking at display sizes, or headings sprawl;
-       - it needs a generous line-height at body sizes, because the tall
-         x-height makes tight leading feel cramped.
-     Weights loaded: 400 / 500 / 600 / 700. Do not use 300 or lighter —
-     Poppins' thin weights lose legibility on photographic hero images,
-     which this project will use heavily.
-     ====================================================================== */
+  /* --- Font ------------------------------------------------------------- */
+  /* Poppins, loaded from Google Fonts in each page's <head>. The rest of
+     the list is what the browser falls back to if Poppins does not load. */
   --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
 
@@ -137,7 +115,7 @@
   --weight-semibold: 600;
   --weight-bold:     700;
 
-  /* Type scale — each step about 1.25x the one below it. */
+  /* --- Text sizes ------------------------------------------------------- */
   --text-xs:   12px;   /* labels, badges */
   --text-sm:   14px;   /* meta, captions */
   --text-base: 16px;   /* body */
@@ -146,15 +124,17 @@
   --text-2xl:  28px;   /* h3 */
   --text-3xl:  34px;   /* h2 */
   --text-4xl:  42px;   /* h1 */
-  /* Hero only. Grows with the screen: 42px on a phone, 64px at most. */
+  /* Hero heading only. Grows with the screen: 42px on a phone, 64px at most. */
   --text-display: clamp(42px, 30px + 3.2vw, 64px);
 
-  --leading-tight:   1.15;   /* display + h1/h2 */
-  --leading-snug:    1.3;    /* h3/h4, button labels */
-  --leading-normal:  1.6;    /* body */
-  --leading-relaxed: 1.75;   /* long-form trail descriptions */
+  /* --- Line height — the space between lines of text -------------------- */
+  --leading-tight:   1.15;   /* big headings */
+  --leading-snug:    1.3;    /* small headings, button labels */
+  --leading-normal:  1.6;    /* body text */
+  --leading-relaxed: 1.75;   /* long descriptions */
 
-  --tracking-tight:  -0.02em;   /* display sizes */
+  /* --- Letter spacing --------------------------------------------------- */
+  --tracking-tight:  -0.02em;   /* big headings, which otherwise look loose */
   --tracking-normal: 0;
-  --tracking-wide:   0.08em;    /* uppercase eyebrows / overlines */
+  --tracking-wide:   0.08em;    /* UPPERCASE labels, which need the room */
 }

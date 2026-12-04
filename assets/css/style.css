@@ -1,8 +1,15 @@
 /* ==========================================================================
-   Mountain Hiking & Exploration Platform — stylesheet entry point
-   --------------------------------------------------------------------------
-   Pages link ONLY this file. Import order matters: tokens must come first so
-   every later file can reference the custom properties.
+   The only stylesheet the pages link to. It pulls in the others below.
+
+   The order matters: tokens.css must come first, because every file after it
+   uses the variables it defines.
+
+     tokens.css        colours, sizes and spacing values
+     base.css          defaults for plain HTML, plus layout helpers
+     components.css    pieces used on more than one page
+     home.css          the home page only
+     explore.css       Explore Mountains only
+     destinations.css  Hiking Destinations only
    ========================================================================== */
 
 @import url("tokens.css");

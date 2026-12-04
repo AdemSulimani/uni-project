@@ -1,12 +1,12 @@
 /* Hiking Destinations — the image slider.
 
-   How it works, in one sentence: all four slides sit side by side in a strip
-   (.slider-track) and the script slides the whole strip sideways, so showing
-   slide 3 means moving the strip left by 300% of its own window.
+   How it works: all four slides sit side by side in one long strip
+   (.slider-track), and the script slides that whole strip sideways. Showing
+   slide 3 means moving the strip left by 300% of the window's width.
 
-   Nothing about the destinations is repeated in here. The script counts the
-   slides it finds in the HTML, so adding a fifth one to the page is enough to
-   make it work — no JavaScript to edit. */
+   There is no list of destinations in here. The script counts the slides it
+   finds in the HTML, so adding a fifth slide to the page is all it takes —
+   no JavaScript to change. */
 
 const track = document.getElementById("slider-track");
 const slides = document.querySelectorAll(".slide");
@@ -16,13 +16,12 @@ const dots = document.querySelectorAll(".slider-dot");
 const statusMessage = document.getElementById("slider-status");
 const slider = document.getElementById("slider");
 
-/* Which slide is showing. Counts from 0, like the array of slides.
-   This one is `let` because it changes every time the slider moves. */
+/* Which slide is showing. Starts at 0, because the first slide is slides[0].
+   This is `let`, not `const`, because it changes on every move. */
 let currentSlide = 0;
 
-/* Move the strip so that `index` is the slide in the window.
-   Anything outside the range wraps around, so Next on the last slide goes
-   back to the first and Previous on the first jumps to the last. */
+/* Show the slide at `index`. Going past either end wraps around, so Next on
+   the last slide goes back to the first. */
 function showSlide(index) {
   if (index < 0) {
     currentSlide = slides.length - 1;
@@ -32,8 +31,8 @@ function showSlide(index) {
     currentSlide = index;
   }
 
-  // One slide is 100% of the window, so slide 2 sits at -200%. The CSS
-  // transition on .slider-track is what makes the move smooth.
+  // Each slide is 100% wide, so slide 2 sits at -200%. The CSS transition
+  // on .slider-track is what makes this move smoothly instead of jumping.
   track.style.transform = "translateX(-" + currentSlide * 100 + "%)";
 
   hideOffscreenSlides();
@@ -41,10 +40,9 @@ function showSlide(index) {
   announceSlide();
 }
 
-/* The three slides outside the window are still in the page, so a screen
-   reader would otherwise read all four destinations one after another.
-   aria-hidden on the ones that are out of sight keeps what is announced in
-   step with what is visible. */
+/* The slides you cannot see are still in the page, so a screen reader would
+   read all four destinations one after another. aria-hidden on the hidden
+   ones keeps what is read out in step with what is on screen. */
 function hideOffscreenSlides() {
   for (let i = 0; i < slides.length; i++) {
     if (i === currentSlide) {
@@ -55,9 +53,9 @@ function hideOffscreenSlides() {
   }
 }
 
-/* Only one dot is current at a time, so turn the others off. The class
-   drives the styling and aria-current tells a screen reader the same
-   thing — the two must always be set together. */
+/* Highlight the current dot and turn the others off. The class does the
+   styling, aria-current tells a screen reader the same thing, and the two
+   always have to be set together. */
 function markCurrentDot() {
   for (let i = 0; i < dots.length; i++) {
     if (i === currentSlide) {
@@ -70,9 +68,9 @@ function markCurrentDot() {
   }
 }
 
-/* Fill in the hidden status line, e.g. "Slide 2 of 4: Theth, Albania."
-   The names come out of the slide itself rather than a list up here, so
-   they can never drift apart from what is on screen. */
+/* Write the hidden status line, e.g. "Slide 2 of 4: Theth, Albania." The
+   names are read out of the slide itself rather than kept in a list up here,
+   so they can never disagree with what is on screen. */
 function announceSlide() {
   const slide = slides[currentSlide];
   const name = slide.querySelector(".slide-name").textContent.trim();
@@ -82,11 +80,11 @@ function announceSlide() {
     slides.length + ": " + name + ", " + place + ".";
 }
 
-/* Each dot jumps straight to one slide. data-slide holds which, and it
-   arrives as text, so Number() turns "2" into 2 before it is used.
+/* Each dot jumps straight to one slide. Which one is in its data-slide
+   attribute, which arrives as text, so Number() turns "2" into 2.
 
-   `for ... of` gives us the dot itself instead of a counter, so the click
-   handler can just use `dot` — no need for `this`. */
+   `for ... of` hands us the dot itself rather than a counter, so the click
+   handler can just use `dot`. */
 for (const dot of dots) {
   dot.addEventListener("click", function () {
     showSlide(Number(dot.getAttribute("data-slide")));
@@ -101,15 +99,13 @@ nextButton.addEventListener("click", function () {
   showSlide(currentSlide + 1);
 });
 
-/* Left and right arrow keys, for anyone moving through the slider from the
-   keyboard. The listener is on the slider rather than the whole document so
-   the keys only take over while the focus is actually inside it — pressing
-   right arrow further down the page still belongs to the browser.
-
-   preventDefault stops the key from also scrolling the page sideways. */
+/* Left and right arrow keys, for moving through the slider from the
+   keyboard. The listener is on the slider rather than the whole document, so
+   the arrow keys only take over while the focus is inside it — pressing
+   right arrow further down the page still scrolls normally. */
 slider.addEventListener("keydown", function (event) {
   if (event.key === "ArrowLeft") {
-    event.preventDefault();
+    event.preventDefault();   // stop the key scrolling the page sideways too
     showSlide(currentSlide - 1);
   } else if (event.key === "ArrowRight") {
     event.preventDefault();
@@ -117,5 +113,5 @@ slider.addEventListener("keydown", function (event) {
   }
 });
 
-/* Run once on load, so slide 1 starts out as the only one announced. */
+/* Run once when the page loads, so slide 1 starts out correctly set up. */
 showSlide(0);

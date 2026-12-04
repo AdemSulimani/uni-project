@@ -1,6 +1,6 @@
 /* ==========================================================================
-   BASE — reset, root typography, layout primitives, a11y helpers
-   Depends on tokens.css.
+   BASE — the defaults for plain HTML: headings, paragraphs, links, and the
+   few layout helpers every page uses. Loaded on every page.
    ========================================================================== */
 
 /* --- Reset ---------------------------------------------------------------- */
@@ -93,7 +93,8 @@ p {
   text-wrap: pretty;
 }
 
-/* Vertical rhythm without margin-collapse surprises. */
+/* The gaps between headings, paragraphs and lists, set once here instead
+   of on every element. */
 :is(h1, h2, h3, h4, h5, h6) + * {
   margin-top: var(--space-sm);
 }
@@ -114,7 +115,8 @@ p + ol {
   color: var(--text-muted);
 }
 
-/* Long-form trail descriptions — capped measure for readability. */
+/* Long text. 68ch caps the line length at about 68 characters, which is
+   comfortable to read; much longer and the eye loses the next line. */
 .prose {
   max-width: 68ch;
   line-height: var(--leading-relaxed);
@@ -144,14 +146,16 @@ a:hover {
 }
 
 /* --- Focus --------------------------------------------------------------- */
-/* One ring, everywhere. Keyboard users only — :focus-visible, not :focus. */
+/* The outline around whatever is focused. :focus-visible rather than :focus
+   so it shows for keyboard users without appearing on every mouse click. */
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
   border-radius: var(--radius-sm);
 }
 
-/* --- Layout primitives --------------------------------------------------- */
+/* --- Layout helpers ------------------------------------------------------ */
+/* .container centres the content and keeps it off the screen edges. */
 .container {
   width: 100%;
   max-width: var(--layout-max);

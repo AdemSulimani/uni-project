@@ -1,14 +1,13 @@
 /* ==========================================================================
-   HOME — hero, destination cards, feature list
-   Only the home page loads these sections. Depends on tokens.css + base.css.
+   HOME PAGE — the hero, the destination cards and the feature row.
+   Only index.html uses this file.
    ========================================================================== */
 
 /* ==========================================================================
-   HERO
-   --------------------------------------------------------------------------
-   A photograph with text on top. The dark gradient is not decoration: white
-   type on bare photography fails contrast the moment the sky is bright, so
-   the overlay guarantees a readable background no matter the image.
+   HERO — a photo with text on top.
+   The dark gradient over the photo is not decoration: white text on a bare
+   photo becomes unreadable wherever the sky is bright, and the gradient
+   guarantees a dark enough background underneath it.
    ========================================================================== */
 
 .hero {
@@ -58,17 +57,15 @@
   .hero {
     min-height: 416px;
     padding-block: var(--space-2xl);
-    /* Narrow screens put the text over the middle of the photo, so the
-       overlay goes flat instead of fading out to the right. */
+    /* On a narrow screen the text sits over the middle of the photo, so
+       the overlay is even instead of fading out to the right. */
     background-image:
       linear-gradient(rgba(10, 36, 25, 0.78), rgba(10, 36, 25, 0.78)),
       url("../images/hero-mountains.jpg");
   }
 }
 
-/* ==========================================================================
-   SECTION HEADER — eyebrow + title + short intro, shared by home sections
-   ========================================================================== */
+/* The small label, heading and intro at the top of each section. */
 
 .section-header {
   max-width: 736px;
@@ -81,9 +78,8 @@
 
 /* ==========================================================================
    DESTINATION CARDS
-   --------------------------------------------------------------------------
-   auto-fit + minmax gives three columns on desktop, two on tablet and one on
-   a phone without writing a single media query for the grid itself.
+   auto-fit and minmax give three columns on a desktop, two on a tablet and
+   one on a phone, with no media query needed.
    ========================================================================== */
 
 .destination-grid {
@@ -99,9 +95,9 @@
 }
 
 /* ==========================================================================
-   WHY CHOOSE US — three short features
-   Set on the sunken beige-grey surface so it separates from the white
-   destination section above it without needing a border.
+   WHY CHOOSE US — three short features. The section sits on the light grey
+   background, which separates it from the white section above without a
+   border (see .page-sunken in base.css).
    ========================================================================== */
 
 .feature-grid {

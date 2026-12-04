@@ -1,26 +1,23 @@
 /* ==========================================================================
-   COMPONENTS — buttons, trail-difficulty badges
-   Depends on tokens.css + base.css.
+   COMPONENTS — the pieces used on more than one page: buttons, difficulty
+   badges, the header, the nav, the footer, form fields and cards.
    ========================================================================== */
 
 /* ==========================================================================
    BUTTONS
-   --------------------------------------------------------------------------
-   Usage: always `.btn` + exactly one variant.
+   Always .btn plus one colour class:
+
        <button class="btn btn-primary">Start planning</button>
        <a class="btn btn-secondary" href="#">View map</a>
 
-   Variant intent — one primary action per view, at most:
-     --primary    pine. The main action: Save route, Start planning.
-     --accent     ember. Reserved for the single hero CTA on a page. Using it
-                  twice in one view is what makes a design look cheap.
-     --secondary  outlined. Side-by-side alternatives: View map, Download GPX.
-     --ghost      borderless. Low-weight actions inside cards and toolbars.
-     --inverse    white on dark. For hero sections over summit photography.
-     --danger     destructive only: Delete route, Remove from log.
+     btn-primary    green. The main action on the page.
+     btn-accent     orange. The one big call to action in the hero.
+     btn-secondary  outlined. An alternative next to a primary button.
+     btn-ghost      no border. Quiet actions inside cards.
+     btn-inverse    white. For use on top of a dark photo.
 
-   Min-height is 44px (44px) on the default size to meet the recommended
-   touch-target minimum — this platform will get heavy phone use on trail.
+   Add btn-large to make one bigger, or btn-block to make it full width.
+   The 44px min-height is the smallest comfortable tap target on a phone.
    ========================================================================== */
 
 .btn {
@@ -55,7 +52,7 @@
   transform: translateY(1px);
 }
 
-/* --- Variants ------------------------------------------------------------ */
+/* --- Colours ------------------------------------------------------------- */
 .btn-primary {
   background-color: var(--pine-600);
   color: var(--text-on-brand);
@@ -149,14 +146,14 @@
 
 /* ==========================================================================
    TRAIL DIFFICULTY BADGES
-   --------------------------------------------------------------------------
+
        <span class="badge badge-moderate">
          <span class="badge-marker" aria-hidden="true"></span>Moderate
        </span>
 
-   Difficulty is signalled on THREE channels — colour, marker shape and the
-   text label — so it survives colour-blindness and greyscale printing.
-   Never ship the marker without the label.
+   The difficulty shows up three ways at once — colour, the shape of the
+   little marker, and the word itself — so it still works for a colour-blind
+   reader or a black and white printout. Always keep the word.
    ========================================================================== */
 
 .badge {
@@ -176,7 +173,7 @@
   border-radius: var(--radius-full);
 }
 
-/* Marker inherits the badge's colour via currentColor. */
+/* currentColor means the marker is automatically the badge's own colour. */
 .badge-marker {
   width: 8px;
   height: 8px;
@@ -184,7 +181,7 @@
   background-color: currentColor;
 }
 
-/* Shape per level, mirroring trail-rating convention. */
+/* A different shape per level, like the markers on real trail signs. */
 .badge-easy     .badge-marker { border-radius: var(--radius-full); }  /* circle  */
 .badge-moderate .badge-marker { border-radius: 1px; }                 /* square  */
 .badge-hard     .badge-marker { transform: rotate(45deg); }           /* diamond */
@@ -211,7 +208,7 @@
 }
 
 /* ==========================================================================
-   SITE CHROME — header, primary nav, footer
+   HEADER, NAV AND FOOTER — the same on every page
    ========================================================================== */
 
 .header {
@@ -278,9 +275,9 @@
   color: var(--text-on-brand);
 }
 
-/* --- Mobile nav toggle ---------------------------------------------------
-   Opt-in: only a nav carrying .nav-collapsible collapses on small
-   screens, because only those pages ship the toggle button and the script.
+/* --- The hamburger menu button on phones --------------------------------
+   Only a nav with class="nav-collapsible" folds up on a small screen,
+   because only those pages include the button and nav.js.
    ------------------------------------------------------------------------ */
 
 .nav-toggle {
@@ -336,7 +333,7 @@
   border-top: 1px solid var(--border);
 }
 
-/* Footer with navigation above the copyright line. */
+/* The footer's top row: brand on the left, links on the right. */
 .footer-top {
   display: flex;
   flex-wrap: wrap;
@@ -378,7 +375,7 @@
 }
 
 /* ==========================================================================
-   FORMS — labels and text inputs
+   FORMS — used by the login and register pages
    ========================================================================== */
 
 .label {

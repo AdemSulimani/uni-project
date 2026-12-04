@@ -1,14 +1,10 @@
 /* ==========================================================================
-   EXPLORE — page header, difficulty filter, mountain card grid
-   Only the Explore Mountains page loads these sections.
-   Depends on tokens.css + base.css + components.css.
+   EXPLORE MOUNTAINS — the difficulty filter and the grid of cards.
+   Only the Explore Mountains page uses this file.
    ========================================================================== */
 
-/* ==========================================================================
-   PAGE HEADER — eyebrow + title + intro above the filter
-   Measure is capped so the intro paragraph does not run the full width of a
-   desktop screen, which would make it hard to find the next line.
-   ========================================================================== */
+/* Page header. The max-width stops the intro paragraph running the whole
+   width of a desktop screen, which is hard to read. */
 
 .explore-header {
   max-width: 736px;
@@ -17,10 +13,8 @@
 
 /* ==========================================================================
    DIFFICULTY FILTER
-   --------------------------------------------------------------------------
-   A row of pill buttons. The active one is filled pine so the current state
-   is obvious from across the room, and the rest stay outlined so the row
-   does not compete with the View Details buttons inside the cards.
+   A row of pill buttons. The one you picked is filled in green; the rest
+   stay outlined so they do not compete with the buttons inside the cards.
    ========================================================================== */
 
 .filter {
@@ -65,7 +59,7 @@
   color: var(--pine-700);
 }
 
-/* Current filter. The script keeps .active and aria-pressed in step. */
+/* The chosen filter. explore.js adds this class and sets aria-pressed. */
 .filter-button.active {
   background-color: var(--pine-600);
   border-color: var(--pine-600);
@@ -86,10 +80,11 @@
 }
 
 /* ==========================================================================
-   MOUNTAIN CARD GRID
-   --------------------------------------------------------------------------
-   auto-fit + minmax handles every screen size on its own: three columns on a
-   desktop, two on a tablet, one on a phone, with no media query for the grid.
+   THE GRID OF CARDS
+   auto-fit and minmax do the responsive work by themselves: three columns
+   on a desktop, two on a tablet, one on a phone, with no media query.
+   minmax(272px, 1fr) means "no column narrower than 272px, otherwise share
+   the space equally".
    ========================================================================== */
 
 .mountain-grid {
@@ -133,13 +128,9 @@
 }
 
 /* ==========================================================================
-   PHONES
-   --------------------------------------------------------------------------
-   The rest of the site breaks at 768px, which is where the nav collapses. The
-   grid here needs nothing at that width — auto-fit has already dropped to a
-   single column by then. What does need help is the narrowest phones, where
-   four difficulty pills no longer fit on one line, so this block breaks much
-   later than the site default.
+   NARROW PHONES. Later than the site's usual 768px breakpoint on purpose:
+   the grid needs no help (auto-fit has already gone to one column), but the
+   four difficulty pills stop fitting on one line around 480px.
    ========================================================================== */
 
 @media (max-width: 480px) {

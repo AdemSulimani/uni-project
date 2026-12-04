@@ -1,16 +1,15 @@
 /* Explore Mountains — filter the cards by difficulty.
 
-   Every card already carries a data-difficulty attribute of "easy", "medium"
-   or "hard", and every filter button carries a data-filter attribute with the
-   same values plus "all". Filtering is just comparing the two, so no list of
-   mountains has to be repeated here in JavaScript. Add a card to the HTML and
-   it is filterable straight away. */
+   Every card has a data-difficulty attribute of "easy", "medium" or "hard",
+   and every filter button has a data-filter attribute with the same values
+   plus "all". Filtering is just comparing those two, so there is no list of
+   mountains in here. Add a card to the HTML and it filters straight away. */
 
 const filterButtons = document.querySelectorAll(".filter-button");
 const mountainCards = document.querySelectorAll(".mountain-grid .card");
 const countMessage = document.getElementById("filter-count");
 
-/* Show the cards matching one difficulty, and hide the rest.
+/* Show the cards matching one difficulty and hide the rest.
    "all" is the special case that shows everything. */
 function showMountains(difficulty) {
   let shownCount = 0;
@@ -19,8 +18,8 @@ function showMountains(difficulty) {
     const matches = difficulty === "all" ||
                     card.getAttribute("data-difficulty") === difficulty;
 
-    // The hidden property also removes the card from the grid layout,
-    // so the remaining cards close the gap instead of leaving a hole.
+    // Setting .hidden also takes the card out of the grid layout, so the
+    // remaining cards close the gap instead of leaving a hole.
     card.hidden = !matches;
 
     if (matches) {
@@ -31,7 +30,7 @@ function showMountains(difficulty) {
   updateCount(shownCount, difficulty);
 }
 
-/* Keep the message under the filter row honest about what is on screen. */
+/* Keep the message under the filter row matching what is on screen. */
 function updateCount(shownCount, difficulty) {
   if (!countMessage) {
     return;
@@ -49,9 +48,9 @@ function updateCount(shownCount, difficulty) {
   }
 }
 
-/* Only one filter is on at a time, so turn the others off.
-   The class drives the styling and aria-pressed tells a screen reader the
-   same thing — the two must always be set together. */
+/* Highlight the button that was pressed and turn the others off. The class
+   does the styling, aria-pressed tells a screen reader the same thing, and
+   the two always have to be set together. */
 function setActiveButton(activeButton) {
   for (const button of filterButtons) {
     const isActive = button === activeButton;
@@ -66,8 +65,8 @@ function setActiveButton(activeButton) {
   }
 }
 
-/* `for ... of` gives us the button itself instead of a counter, so the click
-   handler can just use `button` — no need for `this`. */
+/* `for ... of` hands us the button itself rather than a counter, so the
+   click handler can just use `button`. */
 for (const button of filterButtons) {
   button.addEventListener("click", function () {
     setActiveButton(button);
