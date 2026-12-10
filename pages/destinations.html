@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hiking Destinations — Ridgeline</title>
-  <meta name="description" content="A slideshow of hiking destinations, from the Rugova canyon in Kosovo to the mountains of Albania.">
+  <meta name="description" content="A slideshow of hiking destinations, from the Rugova canyon in Kosovo to the Rila lakes in Bulgaria.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,10 +46,9 @@
       <p class="eyebrow">Hiking destinations</p>
       <h1>Discover Hiking Destinations</h1>
       <p class="lead">
-        Five places worth booking time off for, each with a trail network you
+        Six places worth booking time off for, each with a trail network you
         could spend a week on. Step through the slideshow to see where the
-        paths go, from a limestone canyon in Kosovo to the mountains of
-        Albania.
+        paths go, from a limestone canyon in Kosovo to the Rila lakes.
       </p>
     </div>
 
@@ -58,7 +57,7 @@
          --------------------------------------------------------------
          The markup works without JavaScript: every slide is a real list
          item with a real image, so with the script switched off the page
-         is still five readable destinations stacked in order. The script
+         is still six readable destinations stacked in order. The script
          only ever adds the one-at-a-time behaviour on top.
 
          aria-roledescription tells a screen reader this is a carousel
@@ -68,7 +67,7 @@
              aria-roledescription="carousel"
              aria-label="Hiking destinations">
 
-      <!-- The viewport is the window. The track behind it is five slides
+      <!-- The viewport is the window. The track behind it is six slides
            wide and slides sideways; overflow:hidden crops it to one. -->
       <div class="slider-viewport">
         <ul class="slider-track" id="slider-track">
@@ -79,7 +78,7 @@
                  alt="The Rugova canyon seen from the air, a river gorge cutting between forested limestone walls"
                  width="1920" height="1440">
             <div class="slide-caption">
-              <p class="slide-count">1 / 5</p>
+              <p class="slide-count">1 / 6</p>
               <h2 class="slide-name">Rugova</h2>
               <p class="slide-location">Kosovo</p>
               <p class="slide-text">
@@ -96,7 +95,7 @@
                  alt="Stone houses and a church tower on the floor of the Theth valley, ringed by steep green peaks"
                  width="1920" height="1280" loading="lazy">
             <div class="slide-caption">
-              <p class="slide-count">2 / 5</p>
+              <p class="slide-count">2 / 6</p>
               <h2 class="slide-name">Theth</h2>
               <p class="slide-location">Albania</p>
               <p class="slide-text">
@@ -113,7 +112,7 @@
                  alt="The three rock towers of the Tre Cime di Lavaredo standing over pale scree slopes"
                  width="1920" height="1280" loading="lazy">
             <div class="slide-caption">
-              <p class="slide-count">3 / 5</p>
+              <p class="slide-count">3 / 6</p>
               <h2 class="slide-name">Dolomites</h2>
               <p class="slide-location">Italy</p>
               <p class="slide-text">
@@ -130,7 +129,7 @@
                  alt="The snow faces of the Eiger, Monch and Jungfrau above green alpine meadows"
                  width="1920" height="1277" loading="lazy">
             <div class="slide-caption">
-              <p class="slide-count">4 / 5</p>
+              <p class="slide-count">4 / 6</p>
               <h2 class="slide-name">Swiss Alps</h2>
               <p class="slide-location">Switzerland</p>
               <p class="slide-text">
@@ -147,7 +146,7 @@
                  alt="The rocky crest of Korab, the highest of the mountains of Albania, with snow in the gullies above a green alpine basin"
                  width="1920" height="1440" loading="lazy">
             <div class="slide-caption">
-              <p class="slide-count">5 / 5</p>
+              <p class="slide-count">5 / 6</p>
               <h2 class="slide-name">Korab</h2>
               <p class="slide-location">Albania</p>
               <p class="slide-text">
@@ -155,6 +154,23 @@
                 above the Korab pastures. Snow lingers in the gullies into
                 summer, and the usual walk stays on open grass until the
                 summit.
+              </p>
+            </div>
+          </li>
+
+          <li class="slide">
+            <img class="slide-image"
+                 src="../assets/images/slide-rila.jpg"
+                 alt="A stone cairn on a Rila summit ridge, looking down on several glacial lakes"
+                 width="1920" height="1206" loading="lazy">
+            <div class="slide-caption">
+              <p class="slide-count">6 / 6</p>
+              <h2 class="slide-name">Rila</h2>
+              <p class="slide-location">Bulgaria</p>
+              <p class="slide-text">
+                A summit cairn above the Seven Rila Lakes, with the tarns
+                strung out in the cirque below. The circuit around the lakes
+                is the classic day; the ridge above it is a longer one.
               </p>
             </div>
           </li>
@@ -209,6 +225,9 @@
         </button>
         <button class="slider-dot" type="button" data-slide="4">
           <span class="visually-hidden">Korab, Albania</span>
+        </button>
+        <button class="slider-dot" type="button" data-slide="5">
+          <span class="visually-hidden">Rila, Bulgaria</span>
         </button>
       </div>
 
