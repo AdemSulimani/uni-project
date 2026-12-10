@@ -405,6 +405,13 @@
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
+/* The muted grey, lighter than typed text so an example is not mistaken for
+   an answer, but still dark enough to read. */
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
 .input:hover {
   border-color: var(--granite-400);
 }
