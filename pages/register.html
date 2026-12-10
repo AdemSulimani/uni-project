@@ -45,6 +45,16 @@
 
       <form class="form-card" action="#" method="post">
         <div class="field">
+          <label class="label" for="first-name">First name</label>
+          <input class="input" type="text" id="first-name" name="first-name" autocomplete="given-name" required>
+        </div>
+
+        <div class="field">
+          <label class="label" for="last-name">Last name</label>
+          <input class="input" type="text" id="last-name" name="last-name" autocomplete="family-name" required>
+        </div>
+
+        <div class="field">
           <label class="label" for="email">Email</label>
           <input class="input" type="email" id="email" name="email" autocomplete="email"
                  placeholder="you@example.com" autocapitalize="off" spellcheck="false" required>
@@ -56,16 +66,6 @@
             <input class="input" type="password" id="password" name="password" autocomplete="new-password" required>
             <button class="btn btn-secondary" type="button" id="toggle-password">Show</button>
           </div>
-        </div>
-
-        <div class="field">
-          <label class="label" for="first-name">First name</label>
-          <input class="input" type="text" id="first-name" name="first-name" autocomplete="given-name" required>
-        </div>
-
-        <div class="field">
-          <label class="label" for="last-name">Last name</label>
-          <input class="input" type="text" id="last-name" name="last-name" autocomplete="family-name" required>
         </div>
 
         <button class="btn btn-primary btn-block" type="submit">Register</button>
