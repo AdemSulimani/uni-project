@@ -463,6 +463,14 @@
   margin-bottom: var(--space-md);
 }
 
+/* A line of help under a field. aria-describedby on the input makes screen
+   readers read it out along with the label. */
+.field-hint {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
 /* Two short fields side by side, such as first and last name. They stack on
    phones, where half the width is too narrow to type in comfortably. */
 .field-row {
