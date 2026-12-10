@@ -275,6 +275,14 @@
   color: var(--text-on-brand);
 }
 
+/* On the login and register pages the button itself is the current page.
+   The filled button already says so, so keep its white text and drop the
+   underline the other current links get. */
+.nav-list .nav-cta[aria-current="page"] {
+  color: var(--text-on-brand);
+  text-decoration: none;
+}
+
 /* --- The hamburger menu button on phones --------------------------------
    Only a nav with class="nav-collapsible" folds up on a small screen,
    because only those pages include the button and nav.js.
