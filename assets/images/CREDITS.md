@@ -16,7 +16,7 @@ these licences require attribution, so this file travels with them.
 
 ## Hiking Destinations
 
-The six slider photographs, then the three "More Places to Explore" cards.
+The seven slider photographs, then the three "More Places to Explore" cards.
 
 | File | Photographer | Licence | Source |
 | --- | --- | --- | --- |
@@ -26,6 +26,7 @@ The six slider photographs, then the three "More Places to Explore" cards.
 | `slide-swiss-alps.jpg` | Barbara Steinemann | CC BY-SA 4.0 | [Eiger, Mönch und Jungfrau - Panorama.jpg](https://commons.wikimedia.org/wiki/File:Eiger,_M%C3%B6nch_und_Jungfrau_-_Panorama.jpg) |
 | `slide-korab.jpg` | Pavouk | CC BY-SA 3.0 | [Velky Korab 2011.jpg](https://commons.wikimedia.org/wiki/File:Velky_Korab_2011.jpg) |
 | `slide-rila.jpg` | Termininja | CC BY-SA 4.0 | [Lake Peak, Rila.jpg](https://commons.wikimedia.org/wiki/File:Lake_Peak,_Rila.jpg) |
+| `slide-tatras.jpg` | Aneta Pawska | CC BY 3.0 | [Morskie Oko o poranku.jpg](https://commons.wikimedia.org/wiki/File:Morskie_Oko_o_poranku.jpg) |
 | `place-valbona.jpg` | Alexkom000 | CC BY 4.0 | [2024-10-14 Valbona Valley 5.jpg](https://commons.wikimedia.org/wiki/File:2024-10-14_Valbona_Valley_5.jpg) |
 | `place-durmitor.jpg` | Pudelek | CC BY-SA 4.0 | [Durmitor mountains, Montenegro.jpg](https://commons.wikimedia.org/wiki/File:Durmitor_mountains,_Montenegro.jpg) |
 | `place-mangart.jpg` | Christian Mehlführer | CC BY-SA 3.0 | [View from Mangart MC.jpg](https://commons.wikimedia.org/wiki/File:View_from_Mangart_MC.jpg) |
