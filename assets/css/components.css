@@ -463,6 +463,19 @@
   box-shadow: var(--shadow-md);
 }
 
+/* The login and register pages are short, so on a tall screen the footer
+   would float halfway up. A column that fills the screen, with the main
+   part taking the spare height, keeps the footer at the bottom. */
+.page-auth {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-auth main {
+  flex-grow: 1;
+}
+
 .auth {
   max-width: 448px;
   margin-left: auto;
