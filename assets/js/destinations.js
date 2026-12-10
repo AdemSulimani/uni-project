@@ -1,11 +1,11 @@
 /* Hiking Destinations — the image slider.
 
-   How it works: all four slides sit side by side in one long strip
+   How it works: the slides all sit side by side in one long strip
    (.slider-track), and the script slides that whole strip sideways. Showing
    slide 3 means moving the strip left by 300% of the window's width.
 
    There is no list of destinations in here. The script counts the slides it
-   finds in the HTML, so adding a fifth slide to the page is all it takes —
+   finds in the HTML, so adding another slide to the page is all it takes —
    no JavaScript to change. */
 
 const track = document.getElementById("slider-track");
