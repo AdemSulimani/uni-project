@@ -39,6 +39,10 @@
   --sky-600: #236487;
   --sky-700: #1A4D68;
 
+  /* Red â€” for form errors only. */
+  --error:    #B42318;
+  --error-bg: #FEF3F2;
+
   /* --- Colours by job --------------------------------------------------
      These are the ones the other stylesheets actually use. The names say
      what the colour is for, so you do not have to remember which grey is
