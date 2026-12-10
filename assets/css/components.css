@@ -473,6 +473,24 @@
   margin-bottom: var(--space-md);
 }
 
+/* A tick box with its words beside it. The whole label is clickable, and
+   accent-color turns the tick green to match the buttons. */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--pine-500);
+}
+
 /* A line of help under a field. aria-describedby on the input makes screen
    readers read it out along with the label. */
 .field-hint {
