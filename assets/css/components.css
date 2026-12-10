@@ -416,6 +416,13 @@
   box-shadow: 0 0 0 3px var(--pine-50);
 }
 
+/* :user-invalid only matches once someone has typed in the box or tried to
+   submit, so an empty form does not start out covered in red. */
+.input:user-invalid {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px var(--error-bg);
+}
+
 .password-box {
   display: flex;
   flex-wrap: wrap;
