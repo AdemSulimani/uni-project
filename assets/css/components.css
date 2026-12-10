@@ -402,10 +402,18 @@
   background-color: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .input:hover {
   border-color: var(--granite-400);
+}
+
+/* A green border and soft glow show which box you are typing in. The ember
+   focus ring from base.css still appears on top for keyboard users. */
+.input:focus {
+  border-color: var(--pine-500);
+  box-shadow: 0 0 0 3px var(--pine-50);
 }
 
 .password-box {
