@@ -430,16 +430,26 @@
   box-shadow: 0 0 0 3px var(--error-bg);
 }
 
+/* The password box and its Show button always share one line. min-width: 0
+   lets the box shrink on a narrow phone instead of pushing the button off. */
 .password-box {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   gap: var(--space-xs);
 }
 
 .password-box .input {
   width: auto;
+  min-width: 0;
   flex-grow: 1;
+}
+
+/* Wide enough for "Show" or "Hide", so the button does not change size and
+   nudge the box when it is pressed. */
+.password-toggle {
+  flex-shrink: 0;
+  min-width: 80px;
+  padding-inline: var(--space-md);
 }
 
 /* The white box the login and register forms sit in. Named apart from .card
