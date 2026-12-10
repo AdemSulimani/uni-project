@@ -7,8 +7,8 @@
 const navToggle = document.getElementById("nav-toggle");
 const navMenu = document.getElementById("nav-menu");
 
-/* Pages without the button (About, Log in, Register) do not have these
-   elements, so check before using them. */
+/* Pages without the button (About) do not have these elements, so check
+   before using them. */
 if (navToggle && navMenu) {
   navToggle.addEventListener("click", function () {
     // toggle() adds the class if it is missing, removes it if it is there,

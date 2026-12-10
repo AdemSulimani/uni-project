@@ -17,13 +17,22 @@
   <a class="skip-link visually-hidden" href="#main">Skip to content</a>
 
   <header class="header">
-    <nav class="nav container" aria-label="Main">
+    <nav class="nav nav-collapsible container" aria-label="Main">
       <a class="nav-brand" href="../index.html">Ridgeline</a>
-      <ul class="nav-list">
-        <li><a href="../index.html">Trails</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="login.html">Log in</a></li>
-        <li><a href="register.html" aria-current="page">Register</a></li>
+
+      <button class="nav-toggle" type="button" id="nav-toggle"
+              aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <ul class="nav-list" id="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="explore.html">Explore Mountains</a></li>
+        <li><a href="destinations.html">Hiking Destinations</a></li>
+        <li><a class="nav-cta" href="login.html" aria-current="page">Login / Register</a></li>
       </ul>
     </nav>
   </header>
@@ -71,6 +80,7 @@
     </div>
   </footer>
 
+  <script src="../assets/js/nav.js"></script>
   <script src="../assets/js/password.js"></script>
 </body>
 </html>
